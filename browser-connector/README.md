@@ -1,8 +1,16 @@
 # Browser Connector
 
-Attach your **own everyday browser** to a PersonalClaw you already run, so a browse task
-with `target: "user_browser"` can act inside a session you are already logged into — your
-paid subscriptions, your SSO, your cookies — instead of the gateway's own separate profile.
+Attach your own browser to a PersonalClaw you already run, so a browse task with
+`target: "user_browser"` can act inside a session you are signed in to — your paid
+subscriptions, your SSO, your cookies — instead of the gateway's own separate profile.
+
+**It is a browser profile of its own, which you sign in to once.** The connector reaches your
+browser through its loopback remote-debugging port, and Chrome 136 and later ignore
+`--remote-debugging-port` on the default profile: the port opens only with a separate data
+folder (`--user-data-dir`), which is a separate profile. So the browser it attaches is not your
+everyday profile with its logins: start the browser once with a data folder for the connector,
+sign in there to the sites you want the agent to use, and start it the same way after that. That
+profile keeps its logins between runs (see [Install](#install-client-side)).
 
 This is the app-bundle half of the `user_browser` target. The core half is the gateway's
 connector seam: the loopback routes under `/api/browse/connector`, and the per-task grant.
@@ -48,8 +56,9 @@ When a run ends, its tab stays where it is, as yours, and nothing reaches it any
    or you revoke its pairing, it stops asking until you attach it again.
 
 The page targets come from your browser's **own** remote-debugging server (start the browser
-with a loopback `--remote-debugging-port`). The extension does not — and cannot — open that
-surface itself; it only *reports* the loopback URL of the run's tab.
+with a loopback `--remote-debugging-port` and a `--user-data-dir` of its own: Chrome 136 and
+later open the port only with one). The extension does not — and cannot — open that surface
+itself; it only *reports* the loopback URL of the run's tab.
 
 ## What it asks your browser for
 
@@ -101,10 +110,24 @@ git -C "$DEST" sparse-checkout set browser-connector
 
 It goes into the PersonalClaw home: `$PERSONALCLAW_HOME` when you run PersonalClaw on a home of
 its own, else `~/.personalclaw`. Then, in your browser's extensions page (developer mode),
-**Load unpacked** → `$DEST/browser-connector/extension`. Start the browser with a loopback
-remote-debugging port, open the extension's popup, and pair it with a code from
+**Load unpacked** → `$DEST/browser-connector/extension`.
+
+Start the browser with a loopback remote-debugging port **and a data folder of its own**. Chrome
+136 and later open the port only with a separate data folder, so this is a separate profile,
+not your everyday one: quit any copy of the browser using that folder first, then, on macOS,
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --remote-debugging-port=9222 --user-data-dir="$HOME/.personalclaw-browser-profile"
+```
+
+The port is the one the popup uses until you change it (9222), and the browser serves it on this
+computer only. In that profile, load the extension (above) and sign in once to the sites you want
+the agent to use; the folder keeps those logins, so later starts with the same two flags need no
+new sign-in. Keep using your everyday profile for everything else: the connector never attaches
+it. Then open the extension's popup and pair it with a code from
 **Settings → Devices & Access → Devices**. (On Windows, use the equivalent `%USERPROFILE%`
-path.) The popup's gateway address is `http://127.0.0.1:10000` until you change it, and it
+paths.) The popup's gateway address is `http://127.0.0.1:10000` until you change it, and it
 takes an address on this computer only.
 
 ## Security posture

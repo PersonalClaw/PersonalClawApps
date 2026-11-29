@@ -106,7 +106,7 @@ unlisted.
   and a UI page: `growth` (growth/brag-doc tracker), `minutes` (meeting minutes
   on a synced timeline).
 - **Client-install companions** (`client-install`, 2) — `browser-connector`
-  (attach your own everyday browser to a gateway you already run) and
+  (a browser profile of its own, signed in to once, attached to a gateway you already run) and
   `menu-bar-companion` (a macOS status-bar view of everything waiting on you
   and everything running). Both declare `platform.installMode: "client"`: they
   install on **your** machine, not the server, so the Store hands you a
