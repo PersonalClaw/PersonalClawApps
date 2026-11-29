@@ -256,10 +256,15 @@ async def test_allow_for_this_chat_is_the_chats_trust_shown_and_switched_off_in_
         await asyncio.wait_for(first, timeout=5)
         assert turn.approved == ["req-1"]
 
-        # The chat PersonalClaw holds for the thread is trusted, and it holds the turn too.
+        # The chat PersonalClaw holds for the thread is trusted, and it holds the turn too, with
+        # the approval the turn asked for between the message and the reply.
         chat = dashboard._sessions[THREAD]
         assert chat._trust is True
-        assert [m["content"] for m in chat.messages] == ["tidy the notes folder", "Turn 1 ran."]
+        assert [(m["role"], m["content"]) for m in chat.messages] == [
+            ("user", "tidy the notes folder"),
+            ("permission", "write_file"),
+            ("assistant", "Turn 1 ran."),
+        ]
         (row,) = _rows(granted, "tool_approval:trust")
         assert row["outcome"] == "approved" and row["resources"] == "req-1"
         assert row["metadata"] == {"decided_by": "channel:slack"}
