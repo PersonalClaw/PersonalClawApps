@@ -264,6 +264,11 @@ approvals sent to), and only what she allows is kept, as her own. The agent is t
 the agent's own file or shell tools would make to one of her memory documents in such a turn is
 refused before it runs, whatever pattern or Trust would have approved it.
 
+Each approval a thread's turn asks on its prompt is saved with the turn, as it ended (approved,
+rejected, expired or cancelled), as PersonalClaw's own chats keep theirs. So when the owner
+rejects the agent's change to her memory in a thread, memory learns nothing from that turn
+another way (`requiresCoreFeatures`: `approvals-in-turns`).
+
 The form offers no other access rule. Who may talk to the bot is its owner and Allowed Users,
 and the workspace it answers is the one its bot token belongs to: a message from any other
 workspace is refused. Trusted Bot IDs lets a listed bot's messages start turns and grants it

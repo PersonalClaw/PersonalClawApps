@@ -46,7 +46,12 @@ from personalclaw.sdk.channel import (
 from personalclaw.sdk.channel import ConversationLog, HistoryConsolidator
 from personalclaw.sdk.channel import chore_usage, run_chore
 from personalclaw.sdk.channel import HOOK_REPLY, TOOL_DENY, validate_file_path
-from personalclaw.sdk.channel import arrived_on, save_conversation_turn, turn_asked_by
+from personalclaw.sdk.channel import (
+    approval_answered,
+    arrived_on,
+    save_conversation_turn,
+    turn_asked_by,
+)
 from personalclaw.sdk.channel import (
     COMPACTION_AUTOMATIC,
     EVENT_COMPACTION_STATUS,
@@ -2156,6 +2161,9 @@ async def handle_message(
     stream_ts: str | None = None
 
     accumulated = ""
+    # Each approval this turn asked on the thread's prompt, as it ended: its save keeps them
+    # inside the turn, where memory reads the owner's Deny of a change to memory.
+    asked_approvals: list[Any] = []
     # How much each compaction the agent did on its own during this turn freed, said once the
     # reply is posted (`COMPACTION_AUTOMATIC`).
     compacted_on_its_own: list[str] = []
@@ -2632,6 +2640,7 @@ async def handle_message(
                         session_key,
                         is_dm=channel.startswith("D"),
                     )
+                    asked_approvals.append(approval_answered(event, _kept_ending(ended)))
                     task.resume()
                     status_ctrl.resume_stall_watchdog()
                     if ended != _OUTCOME_APPROVED:
@@ -2745,6 +2754,7 @@ async def handle_message(
                 source_thread=session_key,
                 source_user=user_id,
                 source_channel="slack",
+                approvals=asked_approvals,
             )
         return
 
@@ -2805,6 +2815,7 @@ async def handle_message(
                 source_thread=session_key,
                 source_user=user_id,
                 source_channel="slack",
+                approvals=asked_approvals,
             )
         return
 
@@ -2909,6 +2920,7 @@ async def handle_message(
             source_thread=session_key,
             source_user=user_id,
             source_channel="slack",
+            approvals=asked_approvals,
         )
         if consolidator and _stop_reason != STOP_REASON_CANCELLED:
             consolidator.maybe_consolidate(session_key)
@@ -3072,6 +3084,12 @@ async def _request_approval(
         )
 
     return ended
+
+
+def _kept_ending(ended: str) -> str:
+    """How an approval this app asked ended, as its turn keeps it: one core offered no answers
+    for (``unasked``) was decided by nobody, as a stopped one was (``cancelled``)."""
+    return _OUTCOME_CANCELLED if ended == _OUTCOME_UNASKED else ended
 
 
 def _audit_ending(event: LLMEvent, session_key: str, ended: str) -> None:
