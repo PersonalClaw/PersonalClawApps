@@ -26,6 +26,8 @@ from telegram_runtime.settings import (  # noqa: E402
 )
 from telegram_runtime.transport import TelegramTransport, create_provider  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _scratch_home(tmp_path, monkeypatch):

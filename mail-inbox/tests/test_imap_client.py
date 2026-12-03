@@ -11,6 +11,8 @@ import pytest
 
 from mail_inbox_runtime.imap_client import Imap4Client, ImapError
 
+pytestmark = pytest.mark.quick
+
 
 class _FakeConn:
     def __init__(self, search_result, fetch_result, *, login_ok=True):

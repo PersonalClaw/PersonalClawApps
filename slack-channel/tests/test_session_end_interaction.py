@@ -5,6 +5,8 @@ import pytest
 
 from slack_runtime.interactions import _handle_session_end
 
+pytestmark = pytest.mark.quick
+
 
 def _make_orch(*, find_key: str | None = None, remove_side_effect=None):
     orch = MagicMock()

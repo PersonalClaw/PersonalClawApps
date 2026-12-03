@@ -12,6 +12,8 @@ import pytest
 
 from personalclaw.llm.catalog import ModelCatalog, ModelDiscoveryError, ModelManager
 
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

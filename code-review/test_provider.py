@@ -43,6 +43,8 @@ from review import (
     static_findings,
 )
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).parent
 FIXTURE = HERE / "fixtures" / "sample_pr.diff"
 # A pull request as `gh pr diff --patch` prints it: two commits, one file changed in both.

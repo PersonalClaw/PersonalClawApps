@@ -17,6 +17,8 @@ from slack_sdk.errors import SlackApiError
 
 from slack_runtime.transport import SlackTransport
 
+pytestmark = pytest.mark.quick
+
 TOKENS = ("fake-bot-token-saved-bot-token", "fake-app-token-1")
 
 

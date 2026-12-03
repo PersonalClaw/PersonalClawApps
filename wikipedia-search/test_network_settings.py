@@ -24,6 +24,8 @@ from apps_testkit.egress import (  # noqa: E402
     owner_egress,
 )
 
+pytestmark = pytest.mark.quick
+
 _ANSWER = {"query": {"pages": {"1": {
     "index": 1, "title": "Rust", "fullurl": "https://en.wikipedia.example/wiki/Rust",
     "extract": "The answer.",

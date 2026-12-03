@@ -57,6 +57,8 @@ from runbooks import (
 )
 from provider import OpsProvider, create_provider
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).parent
 
 

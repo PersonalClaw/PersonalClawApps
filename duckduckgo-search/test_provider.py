@@ -18,6 +18,8 @@ import pytest
 
 from provider import DuckDuckGoProvider, _DDGResultParser, _decode_ddg_url
 
+pytestmark = pytest.mark.quick
+
 
 # A representative slice of DDG's HTML result markup (two results).
 _DDG_HTML = """

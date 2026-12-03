@@ -21,6 +21,8 @@ from _ws_fakes import HANDSHAKE_OK, FakeOpener, FakeSocket, server_frame
 from menubar_companion.coalesce import GAP_SECS, Coalescer
 from menubar_companion.doorbell import OP_CLOSE, OP_TEXT
 
+pytestmark = pytest.mark.quick
+
 HTTP_WAITING = [waiting_approval(approval(id="http-a1"))]
 HTTP_RUNNING = [running("loop:L1", "ship it", "Running")]
 

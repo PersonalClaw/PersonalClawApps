@@ -41,6 +41,8 @@ from apps_testkit.acp_env import (  # noqa: E402
     stub_command,
 )
 
+pytestmark = pytest.mark.quick
+
 #: What an isolated session asks the adapter for: Claude Code's ``user`` setting source alone,
 #: which ``CLAUDE_CONFIG_DIR`` points at the isolated config. Nothing from the folder it works in.
 ISOLATED_SESSION = {"claudeCode": {"options": {"settingSources": ["user"]}}}

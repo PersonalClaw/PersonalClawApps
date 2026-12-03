@@ -53,6 +53,8 @@ from triage import (
     triage,
 )
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).parent
 GH_FIXTURE = HERE / "fixtures" / "gh_issues.json"
 GLAB_FIXTURE = HERE / "fixtures" / "glab_issues.json"

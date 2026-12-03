@@ -19,6 +19,10 @@ from mail_inbox_runtime.settings import (
     reload_settings,
 )
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_defaults():
     s = MailInboxSettings()

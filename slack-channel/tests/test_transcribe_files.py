@@ -6,6 +6,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 
 # ---------------------------------------------------------------------------
 # events.py: _transcribe_files

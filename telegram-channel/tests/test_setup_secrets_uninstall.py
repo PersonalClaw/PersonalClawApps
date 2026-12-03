@@ -33,6 +33,8 @@ import cli_setup
 from telegram_runtime.settings import CRED_TELEGRAM_BOT_TOKEN, PROVIDER
 from telegram_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "telegram-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 #: Made up per run: the installed copy of the bundle carries this file, so a literal would be

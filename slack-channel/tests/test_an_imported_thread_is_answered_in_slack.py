@@ -14,6 +14,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 THREAD = "1712793600.000200"
 CHANNEL = "C0123ABC456"
 

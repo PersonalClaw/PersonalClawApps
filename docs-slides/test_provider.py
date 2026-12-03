@@ -33,6 +33,8 @@ from provider import (
     title_of,
 )
 
+pytestmark = pytest.mark.quick
+
 CONTRACT_METHODS = ("display_name", "invoke", "list_tools", "name")
 
 HERE = Path(__file__).parent

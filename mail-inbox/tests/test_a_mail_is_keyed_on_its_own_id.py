@@ -17,6 +17,10 @@ from mail_inbox_runtime.settings import MailInboxSettings, _APP
 
 from _fakes import FakeImapClient, build_message
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 SECOND = "Mon, 09 Aug 2026 10:00:00 +0000"
 
 

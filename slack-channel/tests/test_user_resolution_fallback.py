@@ -9,6 +9,8 @@ from slack_helpers import set_owner
 from slack_runtime.events import _route_message
 from slack_runtime.settings import SlackSettings
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _slack_has_an_owner():

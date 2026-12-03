@@ -42,6 +42,8 @@ from personalclaw.context import ContextBuilder
 from personalclaw.hooks import live_hook_manager
 from personalclaw.sdk.channel import config_dir
 
+pytestmark = pytest.mark.quick
+
 #: The default agent the thread runs as, which the hook is bound to.
 AGENT = "keeper"
 

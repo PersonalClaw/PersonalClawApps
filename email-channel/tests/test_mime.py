@@ -26,6 +26,10 @@ from email_runtime.mime import (
 )
 from _fakes import build_message, raw_message
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _b64(text: str) -> str:
     return base64.b64encode(text.encode("utf-8")).decode("ascii")

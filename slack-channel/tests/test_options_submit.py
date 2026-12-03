@@ -6,6 +6,8 @@ import pytest
 
 from slack_runtime.format import OPTIONS_CHECKBOXES_ACTION, OPTIONS_SUBMIT_ACTION
 
+pytestmark = pytest.mark.quick
+
 
 def _make_payload(selected_values: list[str], all_choices: list[str], thread_ts: str = "t1") -> dict:
     """Build a minimal Slack interaction payload for options submit."""

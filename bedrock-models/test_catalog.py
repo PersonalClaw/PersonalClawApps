@@ -19,6 +19,8 @@ import pytest
 
 import provider as prov  # app-local (loaded from the app dir), registers on import
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _clear_bedrock_cache():
@@ -245,6 +247,7 @@ def test_discovery_empty_when_no_models(monkeypatch):
 # ── the gateway log ─────────────────────────────────────────────────────────────────────────
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_a_listing_that_fails_is_logged_once_and_its_traceback_at_debug(monkeypatch, caplog):
     """The catalog is asked on every Models page read, so the log says a failure once every few
     minutes, not once per read. The warning is the sentence alone: its traceback is at DEBUG."""

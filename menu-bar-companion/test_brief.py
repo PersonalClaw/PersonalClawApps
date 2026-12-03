@@ -29,6 +29,8 @@ from menubar_companion.brief import (
     visible,
 )
 
+pytestmark = pytest.mark.quick
+
 
 def _summary_of(row: dict) -> str:
     """The summary line a row with nothing but a tool, a radius and a risk shows."""

@@ -29,6 +29,8 @@ from email_runtime.delivery import EmailDelivery, ThreadStore
 from email_runtime.transport import EmailTransport
 from _fakes import FakeImapServer, FakeSmtpServer, FakeState
 
+pytestmark = pytest.mark.quick
+
 #: The reply words of the answers an approval with no chat of its own offers (core's brief).
 APPROVE_WORD, DENY_WORD = "APPROVE", "DENY"
 AGENT = "agent@example.com"

@@ -40,6 +40,8 @@ from personalclaw.sdk.cli import DoctorLine, SetupContext
 from personalclaw.sdk.net import sentence_with_detail
 from personalclaw.sdk.sync import RemoteRef, SyncObject
 
+pytestmark = pytest.mark.quick
+
 HAVE_RSYNC = shutil.which("rsync") is not None
 needs_rsync = pytest.mark.skipif(not HAVE_RSYNC, reason="rsync binary not available")
 

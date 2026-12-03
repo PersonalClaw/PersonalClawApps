@@ -26,6 +26,8 @@ from personalclaw.config.loader import CRED_OWNER_ID
 from personalclaw.sdk.channel import Trigger, TriggerStore, config_dir, session_restrictions
 from personalclaw.security import is_fenced
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0MIRAOWNR"
 BOT = "B0EXAMPLE01"
 CHANNEL = "C0EXAMPLE02"

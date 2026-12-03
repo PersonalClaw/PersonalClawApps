@@ -31,6 +31,8 @@ import telegram_runtime.transport as transport_mod
 from telegram_runtime.settings import CRED_TELEGRAM_BOT_TOKEN
 from telegram_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "telegram-channel"
 #: Telegram's own owner key, by the name core files this channel's delivery under and
 #: reads its owner by.

@@ -28,6 +28,8 @@ from apps_testkit.egress import (  # noqa: E402
     owner_egress,
 )
 
+pytestmark = pytest.mark.quick
+
 _ANSWER = {"results": [{"id": "pdf-tools", "name": "PDF tools"}]}
 _PATH = "/skills/search?q=pdf&limit=1"
 

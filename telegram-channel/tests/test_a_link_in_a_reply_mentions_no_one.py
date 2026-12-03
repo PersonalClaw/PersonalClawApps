@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from telegram_runtime.format import to_markdown_v2
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_a_web_link_is_still_a_link():
     assert to_markdown_v2("Read [the guide](https://example.com/guide)") == (

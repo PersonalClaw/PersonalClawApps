@@ -22,6 +22,8 @@ from menubar_companion.app import build_companion
 from menubar_companion.settings import Settings
 from menubar_companion.tray import resolve_host
 
+pytestmark = pytest.mark.quick
+
 APPROVALS = [approval(id="a1")]
 ASKS = loop_question("L2", "which db?", "prod or dev?")
 

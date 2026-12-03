@@ -16,6 +16,10 @@ from unittest.mock import AsyncMock, MagicMock
 from slack_runtime.client import RealSlackClient
 from slack_runtime.delivery import SlackDelivery
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _sent(blocks: list[dict]) -> list[dict]:
     """The blocks a rich message the agent wrote reaches Slack with."""

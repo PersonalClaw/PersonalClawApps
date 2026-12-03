@@ -31,6 +31,8 @@ from cli_setup import (
 )
 from discord_runtime.settings import CRED_DISCORD_BOT_TOKEN, PROVIDER
 
+pytestmark = pytest.mark.quick
+
 _APP = "discord-channel"
 #: Discord's own owner key; setup writes it, and nothing here writes the shared one.
 _OWNER_KEY = owner_id_credential(PROVIDER)
@@ -86,6 +88,7 @@ class TestSetupHappyPath:
         cli_setup.run(c.ctx)
         assert "MESSAGE CONTENT" in c.transcript
 
+    @pytest.mark.deep  # took 1 s or more on CI
     def test_empty_input_keeps_existing_values(self):
         c = Ctx(["y", "tok", "111", "42", "always"])
         cli_setup.run(c.ctx)

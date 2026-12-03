@@ -36,6 +36,8 @@ import cli_setup
 from mail_inbox_runtime.provider import MailInboxProvider
 from mail_inbox_runtime.settings import CRED_MAIL_PASSWORD, CRED_SMTP_PASSWORD
 
+pytestmark = pytest.mark.quick
+
 _APP = "mail-inbox"
 _BUNDLE = Path(__file__).resolve().parents[1]
 #: Made up per run: the installed copy of the bundle carries this file, so a literal would be

@@ -18,6 +18,8 @@ from slack_runtime.settings import (
     _validate_tracking_channels,
 )
 
+pytestmark = pytest.mark.quick
+
 
 class TestCoercion:
     def test_tracking_channels_coerces_bare_strings_and_drops_junk(self):

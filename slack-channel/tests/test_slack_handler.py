@@ -23,6 +23,8 @@ from slack_runtime.handler import (
     set_allowed_users,
 )
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _clean_approval_state():

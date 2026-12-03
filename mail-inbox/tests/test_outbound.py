@@ -40,6 +40,10 @@ from mail_inbox_runtime.smtp_client import SmtpError
 
 from _fakes import FakeImapClient, FakeSmtpSender, build_message
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 FOLDER = "INBOX"
 MAILBOX = "me@example.com"
 CORRESPONDENT = "sender@example.com"

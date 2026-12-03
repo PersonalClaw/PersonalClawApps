@@ -19,6 +19,8 @@ from test_delivery import _BRIEF, _ONE_CALL, _delivery, _Event
 
 import discord_runtime.delivery as mod
 
+pytestmark = pytest.mark.quick
+
 #: What a PersonalClaw from before the answers hands a prompt: the call, and nothing to offer.
 _NO_ANSWERS_BRIEF = {k: v for k, v in _BRIEF.items() if k != "answers"}
 

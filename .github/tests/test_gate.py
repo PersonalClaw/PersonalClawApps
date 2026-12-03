@@ -20,6 +20,8 @@ import pytest
 
 import planted_envs as planted
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 GATE = ROOT / "scripts" / "gate.py"
 
@@ -424,6 +426,7 @@ def test_changed_is_the_selection_the_receipt_records(tmp_path):
 
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_part_left_running_by_a_killed_gate_still_keeps_a_second_gate_out(tmp_path):
     import os
     import signal
@@ -457,6 +460,7 @@ def test_a_part_left_running_by_a_killed_gate_still_keeps_a_second_gate_out(tmp_
         release.touch()
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_bundle_s_pytest_left_running_by_a_stopped_gate_and_runner_keeps_a_second_gate_out(
         tmp_path):
     # Ctrl-C: the gate kills its runner, but the runner's pytest finishes its own cleanup and
@@ -530,6 +534,7 @@ def _free_again(root: Path, *args: str, seconds: float = 60) -> subprocess.Compl
         time.sleep(0.2)
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.parametrize("part", ["static", "rails"])
 def test_a_static_or_rails_part_left_running_by_a_killed_gate_keeps_a_second_gate_out(
         tmp_path, part):
@@ -613,6 +618,7 @@ def test_a_gate_started_for_the_interrupt_test_gets_sigint_at_its_default_when_i
     assert out.strip() == "True", out
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_an_interrupt_keeps_a_second_gate_out_while_the_interrupted_pytest_finishes(tmp_path):
     # Ctrl-C reaches the gate, its runner and the bundle's pytest at once, as the terminal sends
     # SIGINT to the whole foreground process group.

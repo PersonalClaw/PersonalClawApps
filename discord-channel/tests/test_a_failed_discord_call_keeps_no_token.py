@@ -14,6 +14,8 @@ import pytest
 
 from discord_runtime.api import API_BASE, DiscordAPIError, HTTPDiscordAPI
 
+pytestmark = pytest.mark.quick
+
 TOKEN = "SECRET.discord.bot-token"
 
 

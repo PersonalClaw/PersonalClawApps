@@ -29,6 +29,8 @@ from personalclaw.llm.base import LLMEvent
 from slack_runtime.delivery import SlackDelivery
 from slack_runtime.format import escape_mrkdwn
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U_OWNER"
 _ONE_CALL = [
     {"key": "approved", "label": "Allow once", "ends": "approved", "word": "APPROVE", "promise": ""},

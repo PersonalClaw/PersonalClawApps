@@ -23,6 +23,8 @@ from apps_testkit.egress import (  # noqa: E402
     owner_egress,
 )
 
+pytestmark = pytest.mark.quick
+
 _ANSWER = """
 <div class="result">
   <a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.example.com%2Fa">A</a>

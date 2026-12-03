@@ -8,6 +8,10 @@ from slack_runtime.format import (
     extract_options,
 )
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 class TestExtractOptions:
     def test_extracts_choices(self):

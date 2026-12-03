@@ -16,6 +16,8 @@ import pytest
 
 from provider import BraveProvider
 
+pytestmark = pytest.mark.quick
+
 
 class _FakeFetchResponse:
     def __init__(self, status: int, payload: dict[str, Any]) -> None:

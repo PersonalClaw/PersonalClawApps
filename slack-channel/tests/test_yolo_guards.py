@@ -15,6 +15,8 @@ import pytest
 
 import personalclaw.trust_mode as tm
 
+pytestmark = pytest.mark.quick
+
 
 def _config_yolo(on: bool) -> None:
     """``agent.yolo`` in this test's own home, written the way the Settings switch writes it."""

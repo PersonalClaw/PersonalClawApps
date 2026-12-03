@@ -15,6 +15,8 @@ import pytest
 
 from provider import ExaProvider
 
+pytestmark = pytest.mark.quick
+
 
 class _FakeFetchResponse:
     def __init__(self, status: int, payload: dict[str, Any]) -> None:

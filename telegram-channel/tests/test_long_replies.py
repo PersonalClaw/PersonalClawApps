@@ -25,6 +25,8 @@ from telegram_runtime.transport import TelegramTransport
 
 from _v2 import MAX_TEXT, ParseError, in_entity, parse_markdown_v2, utf16_len
 
+pytestmark = pytest.mark.quick
+
 PROSE = "Here is the migration, step by step."
 CODE = "op.add_column('shipments', sa.Column('eta_confidence', sa.Numeric(4, 3)))"
 #: The reply that never arrived (fakes/probes.py): 100 prose lines, a 60-line code block, a

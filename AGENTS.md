@@ -33,6 +33,15 @@ Run them all as CI does with `make gate` (`python scripts/gate.py`; its parts ar
   bundle claiming `quality.tested`: the gate's `quality` part judges those claims from the
   results its own `bundles` part just recorded and runs no suite itself, and the `tests`
   job's `quality-declarations` step shows that verdict.
+- **Test tiers:** every test is quick or deep. A test file says its tier with
+  `pytestmark = pytest.mark.quick` (or `deep`); a test of its own may say the other
+  (`@pytest.mark.deep`), and the closest one wins. Collection refuses a test that says
+  neither. Quick is hermetic (no network, no wall-clock sleeps or timing assertions),
+  deterministic and under a second; everything else is deep. `make quick` runs every
+  bundle's quick tests (the PR gate's tier); `make deep B=<bundle>` runs a bundle's deep
+  tests, `make deep-changed` those of the bundles a branch changed, once before a
+  change is called done, and `make deep-since T=<tag>` those changed since a release.
+- **Test list first.** Search for the tests that already cover each criterion before planning any. Then for each test you'll add, find the closest existing test and extend it where it already sets up the case. The new test names that closest test and why it cannot be extended.
 - **One core commit:** CI tests against the core commit in `core.lock` (one full
   40-character SHA), never core main. Install it locally with
   `uv pip install "personalclaw @ git+https://github.com/PersonalClaw/PersonalClaw@$(cat core.lock)"`;

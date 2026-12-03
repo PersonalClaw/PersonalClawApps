@@ -19,6 +19,8 @@ from telegram_runtime.api import (
     TelegramAPIError,
 )
 
+pytestmark = pytest.mark.quick
+
 
 def _ok(result):
     return httpx.Response(200, json={"ok": True, "result": result})

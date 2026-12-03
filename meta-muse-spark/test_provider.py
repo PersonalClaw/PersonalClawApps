@@ -20,6 +20,8 @@ import provider as prov  # app-local; registers type + catalog on import
 
 from personalclaw.llm.registry import get_default_registry
 
+pytestmark = pytest.mark.quick
+
 
 # ── Fake openai SDK (constructor recorder) ───────────────────────────────────
 

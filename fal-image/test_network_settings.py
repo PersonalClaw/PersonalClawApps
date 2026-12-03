@@ -25,6 +25,8 @@ from apps_testkit.egress import (  # noqa: E402
 )
 from personalclaw.sdk.net import EgressBlocked  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 #: FAL answers a quick job inline, with no request id to poll.
 _ANSWER = {"images": [{"url": "https://files.example.com/a.png"}]}
 

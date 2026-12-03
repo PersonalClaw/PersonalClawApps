@@ -21,6 +21,8 @@ from email_runtime.imap_client import (
     probe_login,
 )
 
+pytestmark = pytest.mark.quick
+
 
 class FakeConn:
     """A fake ``imaplib.IMAP4`` connection recording exactly which commands ran."""

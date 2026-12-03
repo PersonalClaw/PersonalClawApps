@@ -14,6 +14,8 @@ import provider as prov  # app-local, registers type + catalog on import
 from personalclaw.llm.catalog import ModelCatalog, ModelManager
 from personalclaw.llm.registry import get_default_registry
 
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

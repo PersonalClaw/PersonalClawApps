@@ -20,7 +20,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from personalclaw.sdk.security import PROXY_SIGNATURE_HEADER, sign_proxy_request
 from yarl import URL
 
-pytestmark = pytest.mark.asyncio
+pytestmark = [pytest.mark.quick, pytest.mark.asyncio]
 
 _SECRET = "e" * 64
 

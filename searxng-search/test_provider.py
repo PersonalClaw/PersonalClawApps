@@ -20,6 +20,8 @@ import pytest
 
 from provider import SearxngProvider
 
+pytestmark = pytest.mark.quick
+
 
 # ── Fake net.fetch ─────────────────────────────────────────────────────────────
 

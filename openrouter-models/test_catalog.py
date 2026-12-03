@@ -37,6 +37,8 @@ import provider as prov  # app-local; registers on import
 from personalclaw.llm.catalog import ModelCatalog, ModelManager
 from personalclaw.sdk.model import ModelDiscoveryError
 
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

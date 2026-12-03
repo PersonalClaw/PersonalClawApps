@@ -3,6 +3,10 @@
 
 import personalclaw.trust_mode as tm
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_dashboard_and_slack_share_one_source():
     """Both surfaces observe the same global posture."""

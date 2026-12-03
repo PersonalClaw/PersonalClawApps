@@ -24,6 +24,10 @@ from email_runtime.settings import (
     _validate_smtp_security,
 )
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 
 

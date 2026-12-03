@@ -13,6 +13,8 @@ import pytest
 from telegram_runtime.api import TelegramAPI
 from telegram_runtime.delivery import _EDIT_MIN_INTERVAL, TelegramDelivery
 
+pytestmark = pytest.mark.quick
+
 
 class FakeAPI(TelegramAPI):
     def __init__(self):

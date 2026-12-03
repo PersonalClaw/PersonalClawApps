@@ -37,6 +37,8 @@ from discord_runtime.gateway import (
     DiscordGateway,
 )
 
+pytestmark = pytest.mark.quick
+
 HELLO = {"op": OP_HELLO, "d": {"heartbeat_interval": 41250}}
 
 

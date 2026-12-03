@@ -48,7 +48,7 @@ KEY = secrets.token_hex(16)
 DIM = 4
 C1 = "0" * 31 + "1"
 
-pytestmark = [
+pytestmark = [pytest.mark.quick, 
     pytest.mark.skipif(
         importlib.util.find_spec("qdrant_client") is None, reason="qdrant-client not installed"
     ),

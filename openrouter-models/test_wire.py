@@ -38,6 +38,8 @@ from personalclaw.sdk.model import ProviderEntry  # noqa: E402
 
 import provider  # noqa: E402 — app-local
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture
 def server():

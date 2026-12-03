@@ -41,6 +41,8 @@ import provider as prov  # app-local (loaded from the app dir)  # noqa: E402
 from apps_testkit.egress import HOST, owner_egress  # noqa: E402
 from personalclaw.sdk.image import ImageGenError
 
+pytestmark = pytest.mark.quick
+
 PROMPT = "a heron at dawn on a misty lake"
 
 #: A 1×1 PNG, the image every model here answers with.

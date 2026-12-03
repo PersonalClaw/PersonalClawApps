@@ -27,6 +27,8 @@ import pytest
 
 import provider
 
+pytestmark = pytest.mark.quick
+
 _BUNDLE = Path(__file__).resolve().parent
 
 

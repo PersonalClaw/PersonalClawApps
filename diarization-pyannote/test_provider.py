@@ -8,6 +8,8 @@ import pytest
 
 import provider as P
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _no_ambient_hf_token(monkeypatch):
@@ -466,6 +468,7 @@ async def test_a_diarization_leaves_the_gateways_path_as_it_was(monkeypatch, tmp
     assert os.environ["PATH"] == before
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_long_diarization_leaves_the_gateway_answering(tmp_path, fake_pyannote):
     """🔴 Red before: the pipeline ran in a thread of the gateway, and its clustering holds the

@@ -12,6 +12,8 @@ import pytest
 
 from email_runtime.transport import EmailTransport
 
+pytestmark = pytest.mark.quick
+
 REFUSAL = "An email address is what email sends to, like someone@example.com."
 
 

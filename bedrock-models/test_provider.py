@@ -24,6 +24,8 @@ import pytest
 
 from personalclaw.llm.base import EVENT_COMPLETE, EVENT_TEXT_CHUNK
 
+pytestmark = pytest.mark.quick
+
 
 # ── Fake boto3 ──────────────────────────────────────────────────────────
 

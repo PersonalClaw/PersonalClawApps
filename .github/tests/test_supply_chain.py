@@ -69,6 +69,8 @@ from pathlib import Path, PurePosixPath
 import pytest
 import yaml
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_FILE = ".github/supply-chain.toml"
 EXCEPTION_MAX_DAYS = 30

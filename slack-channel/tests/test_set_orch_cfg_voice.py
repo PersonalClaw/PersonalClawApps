@@ -12,6 +12,8 @@ import pytest
 from slack_runtime import handler as handler_mod
 from slack_runtime.handler import _vc, set_orch_cfg
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _reset_vc():

@@ -6,6 +6,8 @@ import pytest
 
 from slack_runtime.events import _get_agent_names
 
+pytestmark = pytest.mark.quick
+
 
 def _write_agent(agents_dir, filename: str, data: dict) -> None:
     (agents_dir / filename).write_text(json.dumps(data))

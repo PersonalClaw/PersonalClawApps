@@ -28,6 +28,8 @@ from telegram_runtime.api import TelegramAPI
 from telegram_runtime.settings import CRED_TELEGRAM_BOT_TOKEN
 from telegram_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _OWN = owner_id_credential("telegram")
 _SHARED = "PERSONALCLAW_OWNER_ID"
 TOKEN = f"123456:{secrets.token_hex(12)}"

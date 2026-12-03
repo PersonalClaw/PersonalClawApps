@@ -35,6 +35,8 @@ from personalclaw.triggers.store import TriggerStore
 import companion as companion_mod
 from provider import create_provider, create_trigger_store
 
+pytestmark = pytest.mark.quick
+
 ZONE = "Europe/Berlin"
 
 

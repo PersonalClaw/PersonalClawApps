@@ -24,6 +24,8 @@ from apps_testkit.egress import (  # noqa: E402
     owner_egress,
 )
 
+pytestmark = pytest.mark.quick
+
 _ANSWER = {
     "choices": [{"message": {"content": "The answer."}}],
     "search_results": [{"url": "https://docs.example.com/a", "title": "A"}],

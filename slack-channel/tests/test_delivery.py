@@ -8,6 +8,8 @@ import pytest
 
 from slack_runtime.delivery import SlackDelivery
 
+pytestmark = pytest.mark.quick
+
 
 def _delivery(client=None, owner="U_OWNER"):
     return SlackDelivery(client or MagicMock(), lambda: owner)

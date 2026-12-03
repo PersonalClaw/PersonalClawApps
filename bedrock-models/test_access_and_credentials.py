@@ -34,6 +34,8 @@ from botocore import exceptions as aws_errors
 
 from personalclaw.sdk.model import ModelDiscoveryError, ProviderResolutionError
 
+pytestmark = pytest.mark.quick
+
 MODEL = "amazon.nova-pro-v1:0"
 
 #: Where every setup sentence says the instance's AWS Profile is set.

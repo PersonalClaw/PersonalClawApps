@@ -25,6 +25,8 @@ from _ws_fakes import FakeOpener
 from menubar_companion.api import WIRE_ACTION, GatewayClient
 from menubar_companion.model import INSTANCE_ATTRS, KIND_LABEL, CompanionModel, render
 
+pytestmark = pytest.mark.quick
+
 BASE = "http://127.0.0.1:10000"
 TOKEN = "fake-owner-token"
 A1 = waiting_approval(approval(id="a1"))

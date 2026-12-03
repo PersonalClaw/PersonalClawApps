@@ -28,6 +28,8 @@ import pytest  # noqa: E402
 from slack_runtime.client import SlackClientOps  # noqa: E402
 from slack_runtime.inbox_source import SlackInboxSource, create_provider  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _scratch_home(tmp_path, monkeypatch):

@@ -29,6 +29,8 @@ from discord_runtime.transport import DiscordTransport
 
 from test_delivery import FakeAPI
 
+pytestmark = pytest.mark.quick
+
 OWNER = "42"
 
 

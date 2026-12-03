@@ -21,6 +21,8 @@ from test_delivery import FakeAPI
 from discord_runtime.api import INTERACTION_CALLBACK_MESSAGE, MESSAGE_FLAG_EPHEMERAL
 from discord_runtime.delivery import INTERACTION_TYPE_COMPONENT, DiscordDelivery
 
+pytestmark = pytest.mark.quick
+
 OWNER = "42"
 
 
@@ -165,6 +167,7 @@ async def test_the_owner_s_press_on_a_waiting_prompt_is_still_the_answer():
     assert d._api.acks[-1]["type"] == 6 and d._api.acks[-1]["data"] is None
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_the_wait_keeps_no_timer_of_its_own():
     """Core's window can be a week; a prompt that gave up on a timer of its own said the approval

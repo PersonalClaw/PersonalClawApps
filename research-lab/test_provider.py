@@ -22,6 +22,8 @@ from personalclaw.sdk.manifest import AppManifest
 from personalclaw.sdk.tool import RiskLevel
 from provider import MAX_DEPTH, MAX_FOLLOW_UPS, ResearchLabProvider, create_provider
 
+pytestmark = pytest.mark.quick
+
 CONTRACT_METHODS = ("display_name", "invoke", "list_tools", "name")
 
 TOOL_NAMES = {

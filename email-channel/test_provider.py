@@ -33,6 +33,8 @@ from email_runtime.settings import (  # noqa: E402
 )
 from email_runtime.transport import EmailTransport, create_provider  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _isolate_home(tmp_path, monkeypatch):

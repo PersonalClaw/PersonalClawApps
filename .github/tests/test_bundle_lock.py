@@ -31,6 +31,8 @@ import pytest
 
 import planted_envs as planted
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 LOCKS = ROOT / ".github" / "bundle-lock"
 

@@ -43,6 +43,8 @@ import provider as provider_mod
 from personalclaw.sdk.net import sentence_with_detail
 from personalclaw.sdk.sync import RemoteRef, SyncObject
 
+pytestmark = pytest.mark.quick
+
 # ── the credentials used for every signing vector ────────────────────────────────────
 # The AWS-documentation example key pair. It is public, expired-by-construction example
 # material and is NOT a credential: using a real key here would put one in git forever.

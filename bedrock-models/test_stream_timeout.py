@@ -18,6 +18,10 @@ from unittest.mock import MagicMock
 
 import provider as B
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

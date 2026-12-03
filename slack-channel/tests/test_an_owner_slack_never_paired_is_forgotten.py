@@ -41,6 +41,8 @@ import slack_runtime.interactions as interactions_mod
 import slack_runtime.transport as transport_mod
 from slack_runtime.enterprise import VALIDATED, WorkspaceCheck
 
+pytestmark = pytest.mark.quick
+
 _APP = "slack-channel"
 _OWN = owner_id_credential("slack")
 #: The key every channel used to write. Named literally: nothing in the app writes it now.

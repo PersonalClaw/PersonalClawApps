@@ -35,6 +35,8 @@ import cli_setup
 from email_runtime.settings import CRED_IMAP_PASS, CRED_SMTP_PASS
 from email_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 #: Made up per run: the installed copy of the bundle carries this file, so a literal would be

@@ -20,6 +20,8 @@ import pytest
 
 import provider as prov  # app-local; registers type + catalogs on import
 
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

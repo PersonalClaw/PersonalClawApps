@@ -19,6 +19,8 @@ from email_runtime import html_part
 from email_runtime.delivery import EmailDelivery, ThreadStore
 from _fakes import FakeSmtpServer
 
+pytestmark = pytest.mark.quick
+
 AGENT = "agent@example.com"
 BOB = "bob@example.com"
 

@@ -38,6 +38,8 @@ from _rows import approval, lists, loop_question, waiting_approval
 from _ws_fakes import FakeOpener
 from menubar_companion.settings import Settings
 
+pytestmark = pytest.mark.quick
+
 APP_DIR = Path(__file__).resolve().parent
 RAW = json.loads((APP_DIR / "app.json").read_text(encoding="utf-8"))
 CLIENT_INSTALL = RAW["platform"]["clientInstall"]

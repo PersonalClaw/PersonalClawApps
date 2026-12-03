@@ -19,6 +19,8 @@ from discord_runtime.settings import PROVIDER
 from discord_runtime.transport import DiscordTransport
 from personalclaw.sdk.channel import allow_sender
 
+pytestmark = pytest.mark.quick
+
 APPROVED = "42"
 STRANGER = "77"
 CDN = "https://cdn.discordapp.com/attachments/1/2"
@@ -265,6 +267,7 @@ async def _trickle():
         yield b"x"
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_download_that_trickles_stops_at_its_deadline(cdn, monkeypatch):
     """🔴 Red before: the read timeout bounds a stall, not a trickle, and the channel waits on a
@@ -277,6 +280,7 @@ async def test_a_download_that_trickles_stops_at_its_deadline(cdn, monkeypatch):
     assert raised.value.__cause__ is None and raised.value.__context__ is None
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_messages_downloads_share_one_deadline(cdn, monkeypatch):
     """🔴 Red before: each attachment had a deadline of its own, so a message of ten could hold its
@@ -321,6 +325,7 @@ def test_a_messages_downloads_end_inside_one_heartbeat():
     assert media_mod.DOWNLOAD_SECONDS < 41.25
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_transcription_that_never_ends_stops_at_the_messages_deadline(cdn, monkeypatch):
     """🔴 Red before: a voice message's transcription ran outside the deadline, on the gateway's

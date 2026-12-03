@@ -17,6 +17,10 @@ import subprocess
 from personalclaw.sdk.sandbox import SandboxHandle, SandboxProvider, SandboxSpec
 from provider import LimaSandboxHandle, LimaSandboxProvider, create_provider
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _cp(stdout: str = "", returncode: int = 0) -> subprocess.CompletedProcess:
     return subprocess.CompletedProcess(

@@ -36,7 +36,6 @@ import asyncio
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -60,7 +59,8 @@ from personalclaw.knowledge.store import KnowledgeStore
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root: apps_testkit
 from apps_testkit.git_too_old import REFUSAL_START, put_old_git_on_path  # noqa: E402
 
-pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git not on PATH")
+# Quick, and no skip: git is on every host this suite runs on, so one without it fails loudly.
+pytestmark = pytest.mark.quick
 
 
 # ── fixtures + helpers ────────────────────────────────────────────────────────────
@@ -506,6 +506,7 @@ async def test_poll_with_no_repo_is_a_soft_error_not_a_raise():
     assert result.items == [] and "no repository for this source" in result.error
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_local_poll_leaves_the_event_loop_free(repo, monkeypatch):
     """A local read runs one git command per file, and a first poll reads the whole tree. Run on

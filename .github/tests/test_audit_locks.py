@@ -22,6 +22,8 @@ import yaml
 
 import planted_envs as planted
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
 TODAY = datetime.date(2026, 10, 18)

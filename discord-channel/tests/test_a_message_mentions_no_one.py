@@ -17,6 +17,8 @@ import pytest
 from discord_runtime.api import API_BASE, INTERACTION_CALLBACK_MESSAGE, HTTPDiscordAPI
 from discord_runtime.delivery import DiscordDelivery
 
+pytestmark = pytest.mark.quick
+
 _NO_MENTIONS = {"parse": []}
 
 

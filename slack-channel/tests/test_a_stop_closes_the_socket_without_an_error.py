@@ -23,9 +23,12 @@ from websockets.asyncio.server import ServerConnection, serve
 from slack_runtime.events import SocketModeReceiver
 from slack_runtime.transport import SlackTransport
 
+pytestmark = pytest.mark.quick
+
 TOKENS = ("fake-bot-token-saved-bot-token", "fake-app-token-1")
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_stop_closes_the_socket_in_order_without_an_error(caplog):
     closed_with: list[int | None] = []

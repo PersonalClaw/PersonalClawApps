@@ -13,6 +13,8 @@ from slack_runtime.files import (
     process_slack_files,
 )
 
+pytestmark = pytest.mark.quick
+
 
 def _make_orch(download_content: bytes = b"hello") -> MagicMock:
     orch = MagicMock()

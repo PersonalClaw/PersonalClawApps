@@ -20,6 +20,8 @@ from email_runtime.smtp_client import (
     probe_login,
 )
 
+pytestmark = pytest.mark.quick
+
 
 class FakeSmtp:
     """Records the call sequence: ehlo / starttls / login / send_message / quit.

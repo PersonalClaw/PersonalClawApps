@@ -33,6 +33,8 @@ import cli_doctor
 import cli_setup
 from slack_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "slack-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 #: Made up per run: the installed copy of the bundle carries this file, so a literal would be

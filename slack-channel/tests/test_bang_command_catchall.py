@@ -6,6 +6,8 @@ import pytest
 
 from slack_runtime import handler
 
+pytestmark = pytest.mark.quick
+
 
 def _make_slack():
     slack = MagicMock()

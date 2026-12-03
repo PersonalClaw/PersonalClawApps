@@ -31,6 +31,8 @@ import pytest
 
 from personalclaw.sdk.manifest import AGENT_TIERS, AppManifest
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 
 #: Each first-party app that runs agent work: the tier it declares, and why that is the least its

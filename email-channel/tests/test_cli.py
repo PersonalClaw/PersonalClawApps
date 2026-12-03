@@ -25,6 +25,8 @@ import cli_setup
 from cli_setup import PRESETS
 from email_runtime.settings import CRED_IMAP_PASS, CRED_SMTP_PASS
 
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 
 

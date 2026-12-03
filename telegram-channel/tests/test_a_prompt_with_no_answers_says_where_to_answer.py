@@ -21,6 +21,8 @@ from test_delivery import _BRIEF, _ONE_CALL, _delivery, _Event
 import telegram_runtime.delivery as mod
 from telegram_runtime.format import to_markdown_v2
 
+pytestmark = pytest.mark.quick
+
 #: What a PersonalClaw from before the answers hands a prompt: the call, and nothing to offer.
 _NO_ANSWERS_BRIEF = {k: v for k, v in _BRIEF.items() if k != "answers"}
 

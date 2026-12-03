@@ -29,6 +29,8 @@ from personalclaw.sdk.channel import (
 
 from test_transport import AGENT, BOB, _mail, wired  # noqa: F401 - the shared fixture
 
+pytestmark = pytest.mark.quick
+
 _KEY = owner_id_credential("email")
 
 

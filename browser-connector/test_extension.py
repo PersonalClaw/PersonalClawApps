@@ -20,6 +20,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).resolve().parent
 
 CASES = (
@@ -75,6 +77,7 @@ def node_results(tmp_path_factory) -> tuple[dict[str, str], str]:
     return results, output
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.parametrize("case", CASES)
 def test_the_worker_case_passes(node_results, case: str) -> None:
     results, output = node_results

@@ -29,6 +29,8 @@ from personalclaw.sdk.channel import OutboundMessage
 from telegram_runtime.settings import CRED_TELEGRAM_BOT_TOKEN, get_settings
 from telegram_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "telegram-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 

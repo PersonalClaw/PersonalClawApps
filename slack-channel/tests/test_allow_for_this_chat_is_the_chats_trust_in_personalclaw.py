@@ -33,6 +33,8 @@ import slack_runtime.handler as H
 import slack_runtime.interactions as interactions
 from personalclaw.llm.base import LLMEvent
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0OWNER"
 DM = "D0OWNER"
 THREAD = "1700000100.000100"

@@ -14,6 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root
 
 from apps_testkit.acp_env import PLANTED_SECRETS, handed_env, stub_command  # noqa: E402
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_exposes_create_provider():
     assert callable(provider.create_provider)

@@ -19,6 +19,8 @@ from test_slack_handler import FakeSessionManager
 
 import slack_runtime.handler as H
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0OWNER"
 DM = "D0OWNER"
 

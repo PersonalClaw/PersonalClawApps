@@ -18,6 +18,10 @@ from personalclaw.apps import quality  # noqa: E402
 
 from apps_testkit import design_rails  # noqa: E402
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_ui_declares_the_capability_its_import_depends_on():
     design_rails.assert_ui_capability_pairs_with_import(_APP_DIR)

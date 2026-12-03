@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root
 import provider  # noqa: E402
 from apps_testkit.egress import HOST, ProviderHost, owner_egress  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture
 def tool_server():

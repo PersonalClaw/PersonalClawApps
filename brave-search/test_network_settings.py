@@ -24,6 +24,8 @@ from apps_testkit.egress import (  # noqa: E402
     owner_egress,
 )
 
+pytestmark = pytest.mark.quick
+
 _ANSWER = {"web": {"results": [
     {"url": "https://docs.example.com/a", "title": "A", "description": "The answer."},
 ]}}

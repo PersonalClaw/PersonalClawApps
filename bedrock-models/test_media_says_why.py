@@ -37,6 +37,8 @@ import provider as prov
 from personalclaw.sdk.stt import SttError
 from personalclaw.sdk.video import VideoGenError
 
+pytestmark = pytest.mark.quick
+
 #: What each speech-to-text call names, as its binding does (``Bedrock:amazon-transcribe``).
 TRANSCRIBE = prov.TRANSCRIBE_MODEL
 EMBEDDER = "amazon.titan-embed-text-v2:0"

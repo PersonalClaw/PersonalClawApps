@@ -58,6 +58,8 @@ TOKEN = "TESTONLY-fake-subscription-token"
 
 import provider as prov  # noqa: E402  — app-local; registers source + type + catalog
 
+pytestmark = pytest.mark.quick
+
 
 def _allow_the_sign_in(pc_home: Path, allowed: bool = True) -> None:
     """What the Settings switch for this app's sign-in writes into the PersonalClaw home."""

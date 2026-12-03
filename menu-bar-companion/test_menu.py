@@ -28,6 +28,8 @@ from menubar_companion.app import build_companion
 from menubar_companion.settings import Settings
 from menubar_companion.tray import MenuItem, build_menu, headless_render, resolve_host
 
+pytestmark = pytest.mark.quick
+
 BASE = "http://127.0.0.1:10000"
 TOKEN = "fake-owner-token"
 APPROVALS = [approval(id="a1")]

@@ -14,6 +14,10 @@ import ast
 import subprocess
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 
 #: The longest poll a stub server may keep: a stop then costs at most this.

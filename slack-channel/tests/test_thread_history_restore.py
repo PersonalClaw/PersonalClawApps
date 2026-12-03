@@ -29,6 +29,8 @@ from personalclaw.sdk.channel import chore_usage
 from personalclaw.skills import SkillsLoader
 from slack_runtime.handler import handle_message, set_allowed_users
 
+pytestmark = pytest.mark.quick
+
 if TYPE_CHECKING:
     from personalclaw.session import SessionManager
 

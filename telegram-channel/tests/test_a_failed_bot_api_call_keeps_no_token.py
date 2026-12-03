@@ -15,6 +15,8 @@ import pytest
 
 from telegram_runtime.api import API_BASE, HTTPTelegramAPI, TelegramAPIError
 
+pytestmark = pytest.mark.quick
+
 TOKEN = "123456:SECRET-bot-token"
 
 

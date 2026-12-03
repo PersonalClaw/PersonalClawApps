@@ -21,6 +21,8 @@ import pytest
 from personalclaw.sdk.net import FetchResponse
 from provider import GithubApiError, InboxGithubNotificationsProvider, create_provider
 
+pytestmark = pytest.mark.quick
+
 _HERE = Path(__file__).resolve().parent
 
 CONTRACT_METHODS = (
