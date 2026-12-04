@@ -95,11 +95,13 @@ jobs:
         # The same gate CI runs, against the resolved core, with --float: each bundle's
         # environment resolves its declared ranges afresh, as an install of the app does,
         # instead of installing the bundle lock. That makes this the floating canary, and its
-        # result is never merge evidence: CI's own runs install the lock.
+        # result is never merge evidence: CI's own runs install the lock. --tier quick: it is a
+        # routine early warning of core drift, so it runs the quick tests; every bundle's deep
+        # tests run in the core.lock bump's change (core.lock is every bundle) and at a release.
         id: gate
         run: |
           set +e
-          python scripts/gate.py static rails bundles --core "$CORE_SHA" --float --jobs 4 --results "$RUNNER_TEMP/gate"
+          python scripts/gate.py static rails bundles --core "$CORE_SHA" --tier quick --float --jobs 4 --results "$RUNNER_TEMP/gate"
           echo "rc=$?" >> "$GITHUB_OUTPUT"
       - name: Every declared quality claim is backed by the bundle's evidence
         # --results: each `tested` claim is judged from the bundle results the gate above just
