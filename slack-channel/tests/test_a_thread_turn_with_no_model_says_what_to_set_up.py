@@ -25,6 +25,8 @@ from personalclaw.providers.provider_bridge import (
 )
 from personalclaw.sdk.model import ProviderResolutionError
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0MIRAOWNR"
 CHANNEL = "C0EXAMPLE02"
 THREAD = "1712793600.000500"

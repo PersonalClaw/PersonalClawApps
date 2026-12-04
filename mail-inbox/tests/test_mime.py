@@ -14,6 +14,10 @@ from mail_inbox_runtime.mime import attachments, extract_body, html_to_text
 
 from _fakes import build_message
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _parse(raw: bytes):
     return email.message_from_bytes(raw, policy=email.policy.default)

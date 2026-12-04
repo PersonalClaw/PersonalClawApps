@@ -19,6 +19,8 @@ from typing import Any
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 _DIR = ROOT / ".github" / "rulesets"
 _MAIN = "main-protect"

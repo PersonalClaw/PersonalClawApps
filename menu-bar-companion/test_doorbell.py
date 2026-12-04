@@ -26,6 +26,8 @@ from menubar_companion.doorbell import (
 )
 from menubar_companion.model import CompanionModel
 
+pytestmark = pytest.mark.quick
+
 # What HTTP says: two approvals and a loop's question waiting on you → badge 3.
 HTTP_WAITING = [
     waiting_approval(approval(id="http-a1", tool="bash")),

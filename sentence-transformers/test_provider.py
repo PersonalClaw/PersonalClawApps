@@ -14,6 +14,10 @@ import provider as prov
 
 from personalclaw.sdk.embedding import EmbeddingModel, EmbeddingProvider
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)
@@ -341,6 +345,7 @@ def _on_disk(model_name: str):
     return saved
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_first_uses_at_once_build_the_model_once_and_never_side_by_side(monkeypatch):
     """Bind a model that is not downloaded yet, as Change & re-index in Settings → Models does:
     the binding's re-index check and the page's own re-index start probe it at once, and a recall
@@ -363,6 +368,7 @@ def test_first_uses_at_once_build_the_model_once_and_never_side_by_side(monkeypa
     assert answers == [[15.0, 1.0], [15.0, 1.0], [7.0, 1.0], [[7.0, 1.0], [9.0, 1.0]]]
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_start_with_a_bound_model_loads_it_once_and_answers_every_caller(monkeypatch):
     """A gateway starting with a model bound and downloaded (the one bound when it last stopped,
     however it stopped) reaches it from the start's re-index check, a recall and a re-index batch
@@ -384,6 +390,7 @@ def test_a_start_with_a_bound_model_loads_it_once_and_answers_every_caller(monke
     assert answers == [[15.0, 1.0], [7.0, 1.0], [[7.0, 1.0], [9.0, 1.0]]]
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_every_model_is_built_on_the_cpu_though_the_library_would_take_the_gpu(monkeypatch):
     """Left to choose, sentence-transformers puts a model on the GPU (mps on Apple silicon), where
     torch's kernel cache is one for the whole process and unguarded, and the gateway's process is
@@ -399,6 +406,7 @@ def test_every_model_is_built_on_the_cpu_though_the_library_would_take_the_gpu(m
     assert [b["device"] for b in state.built] == ["cpu", "cpu", "cpu"]
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_download_and_a_first_use_of_one_model_build_it_one_after_the_other(monkeypatch):
     """Download in Settings → Models while the model, just bound, is being probed: both build it,
     never at the same time, and the copy on disk is a whole one."""
@@ -415,6 +423,7 @@ def test_a_download_and_a_first_use_of_one_model_build_it_one_after_the_other(mo
     assert (saved / "config.json").is_file()
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_deleting_a_model_waits_for_the_call_that_is_using_it(monkeypatch):
     """Delete in Settings → Models while an embedding runs with that model: its files go once the
     call is done, never from under it, and the next embedding loads the model again."""
@@ -492,6 +501,7 @@ def test_the_declared_floor_is_a_release_whose_model_card_can_stay_local():
     assert declared.specifier.contains("5.6.0") and not declared.specifier.contains("5.5.9")
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_the_installed_library_takes_the_local_model_card():
     import pytest
 

@@ -15,6 +15,8 @@ import pytest
 import provider as prov
 from provider import PiperTtsProvider, _piper_command, _synthesize_piper_chunk
 
+pytestmark = pytest.mark.quick
+
 
 def _make_executable(path: str) -> None:
     with open(path, "wb") as f:

@@ -29,6 +29,10 @@ from mail_inbox_runtime.settings import MailInboxSettings, _APP
 
 from _fakes import FakeImapClient, build_message
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 FOLDER = "INBOX"
 TRAVEL = "me+travel@example.com"
 PROMPT = "Build my itinerary and add calendar entries."

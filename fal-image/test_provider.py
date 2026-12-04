@@ -16,6 +16,8 @@ from provider import FalImageProvider, FalVideoProvider
 from personalclaw.sdk.image import ImageGenError
 from personalclaw.sdk.video import VideoGenError
 
+pytestmark = pytest.mark.quick
+
 
 def _resp(status: int, payload: dict) -> object:
     """A fake net.FetchResponse matching the REAL shape: .status + .text PROPERTY

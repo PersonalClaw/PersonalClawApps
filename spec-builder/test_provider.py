@@ -54,6 +54,8 @@ from workflow_spec import DEF_TAGS, NotReady, compile_spec, def_name
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root: apps_testkit
 from apps_testkit.git_too_old import REFUSAL_START, put_old_git_on_path  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).parent
 needs_git = pytest.mark.skipif(shutil.which("git") is None, reason="git not on PATH")
 

@@ -31,6 +31,8 @@ from connector import (
     run_tabs_url,
 )
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).resolve().parent
 EXT = HERE / "extension"
 

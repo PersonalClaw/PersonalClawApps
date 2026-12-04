@@ -38,6 +38,10 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 
 #: What an empty Default Model does, in every chat-model app's settings form and README. The same

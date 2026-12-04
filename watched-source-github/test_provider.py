@@ -18,6 +18,8 @@ import pytest
 from personalclaw.sdk.net import FetchResponse
 from provider import GithubApiError, WatchedSourceGithubProvider, create_provider
 
+pytestmark = pytest.mark.quick
+
 _HERE = Path(__file__).resolve().parent
 
 
@@ -292,6 +294,7 @@ def test_the_app_opens_no_socket_of_its_own() -> None:
 # ── Degrade to silence ────────────────────────────────────────────────────
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_api_failure_skips_the_round_and_loop_survives() -> None:
     async def scenario() -> list:
         emitted: list = []

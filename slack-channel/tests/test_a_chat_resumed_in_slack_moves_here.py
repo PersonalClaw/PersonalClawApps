@@ -16,6 +16,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0OWNER1"
 HERE = "C0123ABC456"  # the Slack channel `!sessions` was asked in
 TELEGRAM_DM = "5550123"

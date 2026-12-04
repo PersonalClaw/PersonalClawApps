@@ -40,6 +40,8 @@ from personalclaw.sdk.model import ProviderEntry  # noqa: E402
 
 import provider  # noqa: E402 — app-local
 
+pytestmark = pytest.mark.quick
+
 
 def _boto3_reaches_only(monkeypatch, recording: RecordingModelServer) -> None:
     """boto3 reaches the recording endpoint and nothing else: both service endpoints (runtime and
@@ -232,6 +234,7 @@ def _reasoning_sent(call: dict) -> object:
     return call["body"].get("additionalModelRequestFields")
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.asyncio
 async def test_each_listed_model_is_sent_exactly_the_levels_it_declares(thinkers):
     """🔴 Red before: every row was listed with no levels, so the composer offered none, while a

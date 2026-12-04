@@ -30,6 +30,8 @@ from email_runtime.transport import EmailTransport
 
 from _fakes import FakeSmtpServer
 
+pytestmark = pytest.mark.quick
+
 AGENT = "agent@example.com"
 OWNER = "owner@example.org"
 

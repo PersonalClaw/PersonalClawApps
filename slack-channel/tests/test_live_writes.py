@@ -35,6 +35,8 @@ from slack_runtime.writes import (
 
 from slack_helpers import MockSlackClient
 
+pytestmark = pytest.mark.quick
+
 _MSG = OutboundMessage(channel_id="C123", text="ping")
 
 #: A configured-but-obviously-fake token. Deliberately NOT in Slack's real xoxb-

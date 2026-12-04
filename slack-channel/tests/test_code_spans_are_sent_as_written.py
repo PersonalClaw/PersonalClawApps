@@ -13,6 +13,8 @@ import pytest
 
 from slack_runtime.format import to_slack_mrkdwn
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.mark.parametrize(("source", "sent"), [
     ("`a**b` and **bold**", "`a**b` and *bold*"),

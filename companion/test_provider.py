@@ -67,6 +67,8 @@ from provider import (
     create_trigger_store,
 )
 
+pytestmark = pytest.mark.quick
+
 HERE = Path(__file__).parent
 ALL_ON: dict[str, Any] = {
     "reminders": True,

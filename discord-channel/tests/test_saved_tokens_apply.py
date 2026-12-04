@@ -28,6 +28,8 @@ from personalclaw.dashboard.handlers.apps import register_app_routes
 from personalclaw.providers.settings import ProviderSettings
 from personalclaw.sdk.channel import OutboundMessage
 
+pytestmark = pytest.mark.quick
+
 _APP = "discord-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 

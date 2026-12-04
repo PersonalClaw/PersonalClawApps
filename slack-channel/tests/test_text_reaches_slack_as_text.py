@@ -21,6 +21,8 @@ from slack_runtime.client import RealSlackClient
 from slack_runtime.delivery import SlackDelivery
 from slack_runtime.format import build_options_selected_blocks, to_slack_mrkdwn
 
+pytestmark = pytest.mark.quick
+
 #: Slack's own syntax for a channel-wide mention, a person and the people online, as text.
 _MENTIONS = [
     ("<!channel>", "&lt;!channel&gt;"),

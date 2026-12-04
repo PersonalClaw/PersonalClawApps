@@ -17,6 +17,8 @@ import pytest
 
 from provider import TavilyProvider
 
+pytestmark = pytest.mark.quick
+
 
 # ── Fake net.fetch ─────────────────────────────────────────────────────────────
 

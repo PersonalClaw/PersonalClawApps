@@ -50,6 +50,8 @@ from email_runtime.trigger_source import (
 )
 from _fakes import FakeImapServer, FakeSmtpServer, FakeState, build_message
 
+pytestmark = pytest.mark.quick
+
 _MANIFEST = Path(__file__).resolve().parents[1] / "app.json"
 _TRIGGER_ID = "mail-app-trigger"
 AGENT = "agent@example.com"

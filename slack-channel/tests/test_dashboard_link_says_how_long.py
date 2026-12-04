@@ -25,6 +25,8 @@ import pytest
 
 from slack_runtime.blocks import dashboard_link_block, duration_words, link_lifetime_text
 
+pytestmark = pytest.mark.quick
+
 REFUSAL = (
     "A sign-in can last at most 90 days, and 365 days is longer. 90 days is the limit for a "
     "long-lived credential, because the longer a link or token keeps working, the longer anyone "

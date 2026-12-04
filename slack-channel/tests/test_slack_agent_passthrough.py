@@ -6,6 +6,8 @@ import pytest
 
 from slack_runtime.handler import handle_message
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture()
 def _clear_agent_cache():

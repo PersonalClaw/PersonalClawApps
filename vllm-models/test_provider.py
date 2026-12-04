@@ -29,6 +29,8 @@ from personalclaw.llm.registry import (
     get_default_registry,
 )
 
+pytestmark = pytest.mark.quick
+
 # ── Fakes for the openai SDK ────────────────────────────────────────────
 #
 # Copied (rather than imported) from ``test_provider_openai.py`` so the

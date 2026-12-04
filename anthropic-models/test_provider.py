@@ -25,6 +25,8 @@ from personalclaw.llm.base import (
 )
 from personalclaw.llm.registry import CredentialMissing, get_default_registry
 
+pytestmark = pytest.mark.quick
+
 # ── Fakes for the anthropic SDK ─────────────────────────────────────────
 
 

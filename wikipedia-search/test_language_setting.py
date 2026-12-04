@@ -20,6 +20,8 @@ import provider  # noqa: E402
 from apps_testkit.egress import HOST, ProviderHost, owner_egress  # noqa: E402
 from personalclaw.sdk.settings import ProviderSettings  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 _SCHEMA = json.loads((Path(__file__).parent / "app.json").read_text(encoding="utf-8"))[
     "provider"
 ]["settingsSchema"]

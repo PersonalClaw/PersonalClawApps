@@ -34,6 +34,8 @@ from personalclaw.hooks import live_hook_manager
 from personalclaw.llm.base import LLMEvent
 from personalclaw.sdk.channel import config_dir
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0OWNER"
 DM = "D0OWNER"
 THREAD = "1700000300.000100"

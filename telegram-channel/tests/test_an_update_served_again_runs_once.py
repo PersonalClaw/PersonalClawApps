@@ -18,6 +18,8 @@ from personalclaw.sdk.channel import CapturedSession, allow_sender, track
 from telegram_runtime import inbound_tap
 from telegram_runtime.transport import TelegramTransport
 
+pytestmark = pytest.mark.quick
+
 OWNER = "42"
 
 

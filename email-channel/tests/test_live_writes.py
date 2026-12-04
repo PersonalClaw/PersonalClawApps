@@ -39,6 +39,8 @@ from email_runtime.writes import (
 
 from _fakes import FakeSmtpServer
 
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 AGENT = "agent@example.com"
 BOB = "bob@example.com"

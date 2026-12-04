@@ -46,6 +46,8 @@ from personalclaw.providers.use_cases import CAPABILITIES, CHAT_SUBCATEGORIES, O
 from personalclaw.sdk.image import ImageGenError, ImageGenProvider
 from personalclaw.sdk.video import VideoGenError, VideoGenProvider
 
+pytestmark = pytest.mark.quick
+
 _MANIFEST = json.loads((Path(__file__).parent / "app.json").read_text(encoding="utf-8"))
 
 

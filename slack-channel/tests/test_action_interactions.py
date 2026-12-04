@@ -12,6 +12,8 @@ from slack_runtime.interactions import (
 )
 from slack_helpers import set_owner
 
+pytestmark = pytest.mark.quick
+
 # ---------------------------------------------------------------------------
 # _mark_button_clicked
 # ---------------------------------------------------------------------------

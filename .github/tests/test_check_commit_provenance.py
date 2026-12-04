@@ -38,6 +38,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+pytestmark = pytest.mark.quick
+
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _SCRIPT = _REPO_ROOT / "scripts" / "check_commit_provenance.py"
 _WORKFLOWS = _REPO_ROOT / ".github" / "workflows"

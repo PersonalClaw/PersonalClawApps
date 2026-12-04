@@ -12,6 +12,8 @@ from slack_runtime.handler import (
     _tool_to_phase,
 )
 
+pytestmark = pytest.mark.quick
+
 # ── FakeSlack helper ────────────────────────────────────────────────────
 
 

@@ -22,6 +22,8 @@ import telegram_runtime.transport as transport_mod
 from telegram_runtime.api import TelegramAPI, TelegramAPIError
 from telegram_runtime.transport import TelegramTransport
 
+pytestmark = pytest.mark.quick
+
 TOKEN = "123456:saved-token-value"
 
 
@@ -128,6 +130,7 @@ async def test_a_poll_that_keeps_failing_is_not_ready_and_says_it_retries(starte
     assert probe["detail"].startswith("Authenticated as @claw_bot, but "), probe
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_the_status_is_ready_again_once_a_poll_gets_through(started):
     """The guard for the other direction: a failure is reported until a poll succeeds, not for

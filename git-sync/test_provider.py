@@ -41,7 +41,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root
 from apps_testkit.git_too_old import REFUSAL_START, put_old_git_on_path  # noqa: E402
 
 # git is available in this environment; skip cleanly only if it somehow is not.
-pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git not on PATH")
+# Quick, and no skip: git is on every host this suite runs on, so one without it fails loudly.
+pytestmark = pytest.mark.quick
 
 
 def _sha(data: bytes) -> str:
@@ -124,6 +125,7 @@ def _files_in_fresh_remote_checkout(remote_url: str, tmp_path, name: str = "veri
 # ── push ─────────────────────────────────────────────────────────────────────────────
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_push_writes_commits_and_pushes_to_remote(remote, tmp_path):
     p = _provider(remote, tmp_path)
     r = p.push([
@@ -138,6 +140,7 @@ def test_push_writes_commits_and_pushes_to_remote(remote, tmp_path):
     assert "registry.json" in keys
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_push_to_empty_remote_first_machine(remote, tmp_path):
     # A brand-new empty remote is the first machine, not an error: the first push creates
     # the branch on the remote.
@@ -147,6 +150,7 @@ def test_push_to_empty_remote_first_machine(remote, tmp_path):
     assert "first.jsonl" in _files_in_fresh_remote_checkout(remote, tmp_path)
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_push_is_insert_only_and_idempotent(remote, tmp_path):
     p = _provider(remote, tmp_path)
     p.push([SyncObject("a/x.jsonl", b"original")])
@@ -157,6 +161,7 @@ def test_push_is_insert_only_and_idempotent(remote, tmp_path):
     assert (tmp_path / "clone" / "a" / "x.jsonl").read_bytes() == b"original"
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_push_mixed_new_and_existing(remote, tmp_path):
     p = _provider(remote, tmp_path)
     p.push([SyncObject("k1", b"1")])
@@ -165,6 +170,7 @@ def test_push_mixed_new_and_existing(remote, tmp_path):
     assert r.outcome == "delivered"
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_push_nothing_to_commit_is_delivered(remote, tmp_path):
     p = _provider(remote, tmp_path)
     p.push([SyncObject("only", b"x")])
@@ -221,6 +227,7 @@ def _remote_bytes(remote_url: str, tmp_path, key: str, name: str) -> bytes:
     return (dest / key).read_bytes()
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_a_push_that_loses_a_race_catches_up_and_lands(remote, tmp_path, monkeypatch, c_locale):
     """Another machine pushes between this one's catch-up and its push. The push ended there,
     ``transient``, with its commit left behind in the clone."""
@@ -730,6 +737,7 @@ def _saved_with_defaults(repo_url: str) -> dict:
     return {**defaults, "repo_url": repo_url}
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.parametrize(
     "build",
     [

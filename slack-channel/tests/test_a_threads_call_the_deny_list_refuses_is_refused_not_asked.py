@@ -47,6 +47,8 @@ from personalclaw.context import ContextBuilder
 from personalclaw.hooks import live_hook_manager
 from personalclaw.sdk.channel import config_dir
 
+pytestmark = pytest.mark.quick
+
 ADDED = "pcfixture-cloudctl"
 DENIED = f"{ADDED} status"
 #: How the shell denylist names an added pattern's rule.
@@ -182,6 +184,7 @@ async def test_an_ordinary_command_personalclaw_approves_still_runs_unasked(dash
     assert [r["outcome"] for r in _rows(said)] == ["auto_approved"]
 
 
+@pytest.mark.deep  # retries and timing, not a security invariant
 @pytest.mark.asyncio
 async def test_a_turn_slow_to_reach_the_model_still_has_its_whole_bound(dashboard, monkeypatch):
     """Building the message is CPU work on the event loop, so on a loaded machine it can take

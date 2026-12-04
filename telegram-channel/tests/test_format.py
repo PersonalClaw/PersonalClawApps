@@ -22,6 +22,8 @@ from telegram_runtime.format import (
 
 from _v2 import parse_markdown_v2
 
+pytestmark = pytest.mark.quick
+
 # The full MarkdownV2 reserved set (Bot API docs, "MarkdownV2 style").
 _RESERVED = list("_*[]()~`>#+-=|{}.!")
 

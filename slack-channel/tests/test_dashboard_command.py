@@ -8,6 +8,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 
 def _owner_is(monkeypatch, user_id: str) -> None:
     """*user_id* is this channel's owner: the only person a dashboard link is sent to."""

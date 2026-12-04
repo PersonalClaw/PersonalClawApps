@@ -22,6 +22,8 @@ from telegram_runtime.format import render_parts, to_markdown_v2
 
 from test_delivery import FakeAPI
 
+pytestmark = pytest.mark.quick
+
 
 def shown(source: str) -> tuple[str, list[dict]]:
     """What Telegram shows for *source*, and the entities it formats."""

@@ -28,6 +28,8 @@ from discord_runtime.settings import (  # noqa: E402
 )
 from discord_runtime.transport import DiscordTransport, create_provider  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _scratch_home(tmp_path, monkeypatch):

@@ -30,6 +30,8 @@ import provider as prov
 import worker
 from provider import VoiceCloneTtsProvider, create_provider
 
+pytestmark = pytest.mark.deep
+
 _BUNDLE = Path(__file__).resolve().parent
 
 

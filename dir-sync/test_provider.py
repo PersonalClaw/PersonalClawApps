@@ -20,6 +20,8 @@ import pytest
 from provider import DirSyncProvider, create_provider
 from personalclaw.sdk.sync import KeysRefused, RemoteRef, SyncObject
 
+pytestmark = pytest.mark.quick
+
 
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()

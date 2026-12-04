@@ -17,6 +17,8 @@ from discord_runtime import inbound_tap
 from discord_runtime.transport import DiscordTransport
 from personalclaw.sdk.channel import CapturedSession, allow_sender
 
+pytestmark = pytest.mark.quick
+
 OWNER = "42"
 
 
@@ -94,6 +96,7 @@ def transport():
     return t
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.asyncio
 async def test_a_message_sent_again_runs_one_turn_and_is_published_once(transport):
     heard: list[str] = []

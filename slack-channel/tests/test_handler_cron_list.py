@@ -18,6 +18,8 @@ import pytest
 from personalclaw.sdk.channel import Trigger, TriggerStore
 from slack_runtime.handler import _handle_cron_command, _relative_next_run
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture()
 def store(tmp_path):

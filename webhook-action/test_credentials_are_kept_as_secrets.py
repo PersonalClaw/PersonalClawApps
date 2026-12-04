@@ -27,6 +27,8 @@ from personalclaw.action_providers.base import ActionContext
 from personalclaw.providers.settings import ProviderSettings
 from provider import WebhookActionProvider
 
+pytestmark = pytest.mark.quick
+
 APP = "webhook-action"
 BUNDLE = Path(__file__).resolve().parent
 URL = "https://example.com/fixture-hook-7c1d9e"

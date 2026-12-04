@@ -18,6 +18,8 @@ from test_provider import _install_fake_boto3, _stop_event
 
 from personalclaw.sdk.model import EVENT_COMPLETE, EVENT_TEXT_CHUNK, EVENT_TOOL_CALL
 
+pytestmark = pytest.mark.quick
+
 TOOLS = [{"name": "write_file", "description": "w", "parameters": {"type": "object"}}]
 
 

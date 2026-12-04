@@ -25,6 +25,10 @@ from personalclaw.apps import quality  # noqa: E402
 
 from apps_testkit import design_rails  # noqa: E402
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 _ui_code_lines = lambda: design_rails.code_lines(_APP_DIR)  # noqa: E731
 
 

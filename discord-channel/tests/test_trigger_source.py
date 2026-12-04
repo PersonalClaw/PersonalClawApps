@@ -47,6 +47,8 @@ from discord_runtime.trigger_source import (
 )
 from discord_runtime.transport import DiscordTransport
 
+pytestmark = pytest.mark.quick
+
 _MANIFEST = Path(__file__).resolve().parents[1] / "app.json"
 _TRIGGER_ID = "dc-app-trigger"
 

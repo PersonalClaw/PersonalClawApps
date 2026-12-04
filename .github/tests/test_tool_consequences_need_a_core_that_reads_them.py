@@ -33,6 +33,10 @@ from apps_testkit import sdk_contract  # noqa: E402
 # every declaration to what core makes of it, not to what its own table says.
 from personalclaw.tool_providers.base import consequences_of  # noqa: E402
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 BUNDLES = sorted(manifest.parent for manifest in ROOT.glob("*/app.json"))
 
 #: The first PersonalClaw release whose ``ToolDefinition`` takes ``consequences``.

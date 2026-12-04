@@ -24,6 +24,10 @@ from provider import STORE_VERSION, SharedAutomationsStore, create_provider
 
 from personalclaw.sdk.triggers import Trigger
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 FIXTURE = Path(__file__).with_name("team-automations.example.json")
 
 

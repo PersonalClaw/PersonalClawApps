@@ -11,6 +11,8 @@ import pytest
 
 from slack_runtime.transport import SlackTransport
 
+pytestmark = pytest.mark.quick
+
 REFUSAL = (
     "A Slack channel id starts with C, D, G or W, like C0123456789. It's at the bottom of the "
     "channel's About tab."

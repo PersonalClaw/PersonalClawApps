@@ -14,6 +14,10 @@ import provider as prov
 
 from personalclaw.sdk.stt import SttModel, SttProvider
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

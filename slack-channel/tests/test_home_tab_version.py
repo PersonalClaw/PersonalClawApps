@@ -15,6 +15,8 @@ from slack_helpers import MockSlackClient
 import personalclaw.dashboard.handlers.updates as updates
 from slack_runtime.events import _publish_home_tab
 
+pytestmark = pytest.mark.quick
+
 
 def _version_line(slack: MockSlackClient) -> str:
     views = [detail["view"] for kind, detail in slack.actions if kind == "views_publish"]

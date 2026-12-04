@@ -29,6 +29,8 @@ import pytest
 from apps_testkit import sdk_contract
 from personalclaw.history import ConversationLog
 
+pytestmark = pytest.mark.quick
+
 _APP = Path(__file__).resolve().parents[1]
 
 

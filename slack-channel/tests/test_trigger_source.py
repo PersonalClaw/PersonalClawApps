@@ -55,6 +55,8 @@ from slack_runtime.trigger_source import (
 )
 from slack_helpers import set_owner
 
+pytestmark = pytest.mark.quick
+
 _MANIFEST = Path(__file__).resolve().parents[1] / "app.json"
 _TRIGGER_ID = "sl-app-trigger"
 

@@ -30,6 +30,8 @@ from personalclaw.providers.settings import ProviderSettings
 from slack_runtime.settings import get_settings
 from slack_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "slack-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 

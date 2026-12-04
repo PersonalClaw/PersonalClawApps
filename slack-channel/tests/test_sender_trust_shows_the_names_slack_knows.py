@@ -23,6 +23,8 @@ from slack_runtime.allowlist import sync_channel_trust
 from slack_runtime.settings import SlackSettings
 from slack_helpers import set_owner
 
+pytestmark = pytest.mark.quick
+
 
 def _trust() -> dict:
     import personalclaw.channel_trust as ct

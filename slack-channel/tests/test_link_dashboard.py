@@ -18,6 +18,8 @@ from slack_runtime.format import (
 )
 from slack_runtime.handler import _append_footer_actions
 
+pytestmark = pytest.mark.quick
+
 # ═══════════════════════════════════════════════════════════════════════════
 # 1. format.py — LINK_DASHBOARD_ACTION + build_link_dashboard_button
 # ═══════════════════════════════════════════════════════════════════════════

@@ -36,6 +36,8 @@ from personalclaw.sdk.model import ProviderEntry, default_output_cap  # noqa: E4
 
 import provider  # noqa: E402 — app-local
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture
 def server():

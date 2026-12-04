@@ -13,6 +13,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -49,7 +53,12 @@ def test_a_run_started_inside_a_bundle_loads_it_too(tmp_path):
 
 
 _TAKES_THE_HOME_AWAY = '''
+import pytest
+
 from personalclaw.sdk.util import config_dir
+
+# The repository's conftest holds every test to a tier, planted ones included.
+pytestmark = pytest.mark.quick
 
 
 def test_innocent():

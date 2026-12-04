@@ -12,6 +12,8 @@ import pytest
 
 from telegram_runtime.transport import TelegramTransport
 
+pytestmark = pytest.mark.quick
+
 REFUSAL = (
     "A Telegram chat id is a number, like 4242, or -1001234567890 for a group, or a public "
     "channel's @username."

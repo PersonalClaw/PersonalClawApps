@@ -15,6 +15,8 @@ import pytest
 from personalclaw.sdk.channel import CapturedSession, allow_sender, track
 from telegram_runtime.transport import TelegramTransport, create_provider
 
+pytestmark = pytest.mark.quick
+
 
 class FakeDelivery:
     def __init__(self):

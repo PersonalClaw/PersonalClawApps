@@ -4,6 +4,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 
 class TestSlackClientOpsBase:
     """Base class fetch_thread_replies returns empty list."""

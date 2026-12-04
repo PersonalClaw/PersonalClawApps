@@ -7,6 +7,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from slack_helpers import set_owner
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture(autouse=True)
 def _slack_has_an_owner():
@@ -259,6 +261,7 @@ class TestQueueRouting:
 
 
 class TestOnDoneDrain:
+    @pytest.mark.deep  # waits on the wall clock
     @pytest.mark.asyncio
     async def test_drains_session_queue_after_task(self):
         from slack_runtime.events import _route_message
@@ -283,6 +286,7 @@ class TestOnDoneDrain:
         # dequeue was called in _on_done
         orch.sessions.dequeue.assert_called()
 
+    @pytest.mark.deep  # waits on the wall clock
     @pytest.mark.asyncio
     async def test_drains_pending_queue_after_task(self):
         from slack_runtime.events import _route_message

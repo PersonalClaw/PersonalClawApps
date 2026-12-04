@@ -16,6 +16,8 @@ import pytest
 import provider as prov
 from provider import VoiceCloneTtsProvider, availability, create_provider, _detect_engine
 
+pytestmark = pytest.mark.quick
+
 _BUNDLE = Path(__file__).resolve().parent
 
 

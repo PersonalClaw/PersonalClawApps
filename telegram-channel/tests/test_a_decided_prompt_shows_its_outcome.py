@@ -19,6 +19,8 @@ from test_delivery import FakeAPI
 
 from telegram_runtime.delivery import TelegramDelivery
 
+pytestmark = pytest.mark.quick
+
 OWNER = "42"
 
 
@@ -144,6 +146,7 @@ async def test_the_owner_s_press_on_a_waiting_prompt_is_still_the_answer():
     assert d._api.answers[-1]["text"] == "Recorded"
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_the_wait_keeps_no_timer_of_its_own():
     """Core's window can be a week; a prompt that gave up on a timer of its own said the approval

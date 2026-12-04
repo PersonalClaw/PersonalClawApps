@@ -21,6 +21,8 @@ from mail_inbox_runtime.smtp_client import (
     scrub_secret,
 )
 
+pytestmark = pytest.mark.quick
+
 PASSWORD = "correct-horse-battery-staple"
 
 

@@ -30,6 +30,8 @@ import pytest
 from personalclaw.action_providers.base import ActionContext
 from provider import A2AActionProvider, create_provider
 
+pytestmark = pytest.mark.quick
+
 _PUBLIC_IP = "93.184.216.34"
 _HOST = "agent.example.com"
 

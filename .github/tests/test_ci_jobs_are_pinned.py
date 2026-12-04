@@ -31,6 +31,8 @@ from typing import Any
 import pytest
 import yaml
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 CI = ROOT / ".github" / "workflows" / "ci.yml"
 
@@ -91,8 +93,8 @@ PINNED: dict[str, dict[str, Any]] = {
             _INSTALL_CORE,
             {
                 "name": "Every static check, one row each, then the repository's own tests",
-                "run": 'python scripts/gate.py static rails --core "$CORE_SHA" --jobs 4'
-                ' --results "$RUNNER_TEMP/gate"',
+                "run": 'python scripts/gate.py static rails --tier quick --core "$CORE_SHA"'
+                ' --jobs 4 --results "$RUNNER_TEMP/gate"',
             },
             {
                 "uses": "actions/upload-artifact",
@@ -127,8 +129,8 @@ PINNED: dict[str, dict[str, Any]] = {
             {
                 "name": "Each bundle's suite, then the quality claims",
                 "env": {"BASE_SHA": "${{ github.event.pull_request.base.sha }}"},
-                "run": 'python scripts/gate.py bundles quality --core "$CORE_SHA" --jobs 4'
-                ' ${BASE_SHA:+--changed "$BASE_SHA"} --results "$RUNNER_TEMP/gate"',
+                "run": 'python scripts/gate.py bundles quality --tier quick --core "$CORE_SHA"'
+                ' --jobs 4 ${BASE_SHA:+--changed "$BASE_SHA"} --results "$RUNNER_TEMP/gate"',
             },
             {
                 "name": "quality-declarations",

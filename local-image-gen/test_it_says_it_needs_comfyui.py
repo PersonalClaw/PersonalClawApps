@@ -25,6 +25,8 @@ import pytest
 from personalclaw.sdk.image import ImageGenError
 from provider import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP_DIR = Path(__file__).resolve().parent
 _MANIFEST = json.loads((_APP_DIR / "app.json").read_text(encoding="utf-8"))
 _ENDPOINT = _MANIFEST["provider"]["settingsSchema"]["properties"]["endpoint"]

@@ -24,6 +24,8 @@ import email_runtime.delivery as mod
 from email_runtime.delivery import EmailDelivery, ThreadStore
 from _fakes import FakeSmtpServer
 
+pytestmark = pytest.mark.quick
+
 AGENT = "agent@example.com"
 #: The owner's own address: this channel's owner id, the one address an approval goes to.
 OWNER = "me@example.com"

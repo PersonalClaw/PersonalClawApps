@@ -33,6 +33,8 @@ from telegram_runtime.writes import (
 
 from test_delivery import FakeAPI
 
+pytestmark = pytest.mark.quick
+
 _MSG = OutboundMessage(channel_id="4242", text="ping")
 
 

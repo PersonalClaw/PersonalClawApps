@@ -22,6 +22,8 @@ from slack_runtime.handler import (
     set_allowed_users,
 )
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U_OWNER"
 COLLEAGUE = "U_ALLOWED"  # on the allowlist: may talk to the agent, may not answer for the owner
 CHANNEL = "C_TEAM"

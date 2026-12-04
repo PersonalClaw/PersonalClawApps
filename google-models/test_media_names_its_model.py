@@ -13,6 +13,8 @@ import pytest
 
 import provider as prov
 
+pytestmark = pytest.mark.quick
+
 NO_MODEL = "No model is chosen for this call"
 
 

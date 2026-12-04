@@ -28,6 +28,8 @@ from personalclaw.dashboard.handlers.apps import register_app_routes
 from personalclaw.providers.settings import ProviderSettings
 from slack_runtime.inbox_source import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "slack-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 

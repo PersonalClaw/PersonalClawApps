@@ -27,6 +27,8 @@ from email_runtime.smtp_client import probe_login as smtp_probe
 
 from _tls_servers import ImapsServer, StarttlsImapServer, StarttlsSmtpServer, mint
 
+pytestmark = pytest.mark.quick
+
 
 @pytest.fixture
 def ca(tmp_path):

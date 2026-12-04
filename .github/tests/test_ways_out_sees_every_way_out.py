@@ -20,6 +20,8 @@ if str(ROOT) not in sys.path:
 
 from apps_testkit.ways_out import ways_out  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 #: What the planted module reads before anything is added: a command started through asyncio.
 BASE = (
     "import asyncio\n"

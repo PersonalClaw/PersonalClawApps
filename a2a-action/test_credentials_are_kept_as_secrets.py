@@ -29,6 +29,8 @@ from personalclaw.action_providers.base import ActionContext
 from personalclaw.providers.settings import ProviderSettings
 from provider import PLAIN_HTTP_REFUSED, REDIRECT_REFUSED, SIGNED_IN_TWICE, A2AActionProvider
 
+pytestmark = pytest.mark.quick
+
 APP = "a2a-action"
 BUNDLE = Path(__file__).resolve().parent
 URL = "https://agent.example.com/a2a/tasks"

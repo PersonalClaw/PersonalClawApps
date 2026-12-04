@@ -760,8 +760,13 @@ class Ran:
 
 
 def run_pytest(bundle: Path, *, python: str, env: Mapping[str, str] | None = None,
-               junit: Path | None = None, keep: tuple[int, ...] = ()) -> Ran:
-    """One bundle's suite, in its own pytest process, with its output captured."""
+               junit: Path | None = None, keep: tuple[int, ...] = (),
+               tier: str | None = None) -> Ran:
+    """One bundle's suite, in its own pytest process, with its output captured.
+
+    *tier* (``quick`` or ``deep``, conftest.py's tiers) keeps that tier's tests. A bundle with no
+    deep test passes a deep run (pytest's 5, nothing collected, reads as 0); a bundle with no
+    quick test fails a quick run, so every bundle keeps one."""
     run_env = dict(os.environ if env is None else env)
     run_env.pop("VIRTUAL_ENV", None)
     run_env.pop("PYTHONPATH", None)
@@ -771,7 +776,8 @@ def run_pytest(bundle: Path, *, python: str, env: Mapping[str, str] | None = Non
     run_env.setdefault("PERSONALCLAW_SKIP_APP_BACKENDS", "1")
     run_env.setdefault("PYTEST_XDIST_AUTO_NUM_WORKERS", "3")
     argv = [python, "-m", "pytest", str(bundle), "-q", "-p", "no:cacheprovider",
-            *([f"--junitxml={junit}"] if junit is not None else [])]
+            *([f"--junitxml={junit}"] if junit is not None else []),
+            *(["--tier", tier] if tier else [])]
     try:
         # *keep*: the checkout's runner lock and the gate's, so neither is let go while this
         # pytest, which writes into the results folder and runs in an environment, is alive.
@@ -779,6 +785,8 @@ def run_pytest(bundle: Path, *, python: str, env: Mapping[str, str] | None = Non
                               check=False, pass_fds=keep)
     except FileNotFoundError:
         return Ran(127, f"error: Python interpreter not found: {python}\n")
+    if tier == "deep" and proc.returncode == 5:
+        return Ran(0, proc.stdout + proc.stderr + "no deep test in this bundle\n")
     return Ran(proc.returncode, proc.stdout + proc.stderr)
 
 
@@ -821,6 +829,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                              "environment's receipt into this directory")
     parser.add_argument("--list", action="store_true",
                         help="print the selection and its reason, and run nothing")
+    parser.add_argument("--tier", choices=("quick", "deep"),
+                        help="run only each bundle's quick or deep tests (conftest.py's tiers)")
     args = parser.parse_args(argv)
     if args.bundles and args.changed is not None:
         parser.error("name bundles or pass --changed, not both")
@@ -980,7 +990,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     beside[peer].add(label)
                 peers.add(label)
             before = snapshot(final)
-            ran = run_pytest(bundle, python=str(_python(final)), junit=junit, keep=keep)
+            ran = run_pytest(bundle, python=str(_python(final)), junit=junit, keep=keep,
+                             tier=args.tier)
             after = snapshot(final)
             with guard:
                 active[item.key].discard(label)
@@ -1035,7 +1046,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 undiagnosed.add(label)
                 continue
             before = snapshot(final)
-            ran = run_pytest(bundle, python=str(_python(final)), junit=alone, keep=keep)
+            ran = run_pytest(bundle, python=str(_python(final)), junit=alone, keep=keep,
+                             tier=args.tier)
             after = snapshot(final)
             print(f"\n=== {label} (alone) ===\n{ran.output}",
                   end="" if ran.output.endswith("\n") else "\n", flush=True)

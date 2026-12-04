@@ -24,6 +24,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 #: The switches, by the libraries' own names: each is on in a PersonalClaw process.
 SWITCHES = (
     "HF_HUB_DISABLE_IMPLICIT_TOKEN",

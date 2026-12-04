@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 MANIFEST_PATH = Path(__file__).resolve().parent / "app.json"
 RAW = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 

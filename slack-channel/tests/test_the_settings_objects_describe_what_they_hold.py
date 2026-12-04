@@ -17,6 +17,10 @@ from pathlib import Path
 from slack_runtime.handler import _DEFAULT_PHASE_EMOJIS
 from slack_runtime.settings import _VALID_ACTIVATIONS, ChannelConfig
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 _APP_DIR = Path(__file__).resolve().parents[1]
 
 

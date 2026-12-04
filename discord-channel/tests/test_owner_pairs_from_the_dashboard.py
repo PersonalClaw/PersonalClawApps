@@ -29,6 +29,8 @@ from discord_runtime.delivery import INTERACTION_TYPE_COMPONENT
 from discord_runtime.settings import CRED_DISCORD_BOT_TOKEN
 from discord_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _OWN = owner_id_credential("discord")
 _SHARED = "PERSONALCLAW_OWNER_ID"
 TOKEN = f"MTA.{secrets.token_hex(12)}"

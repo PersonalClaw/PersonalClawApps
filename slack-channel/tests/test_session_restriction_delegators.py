@@ -8,6 +8,8 @@ import pytest
 
 import personalclaw.session_restrictions as sr
 
+pytestmark = pytest.mark.quick
+
 
 # ---------------------------------------------------------------------------
 # Session temporary mode — state lives in core session_restrictions; the Slack

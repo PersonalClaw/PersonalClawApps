@@ -24,6 +24,8 @@ from personalclaw.sdk.channel import create_pairing_code, is_allowed_sender
 from email_runtime.transport import EmailTransport
 from test_transport import AGENT, BOB, _mail, wired  # noqa: F401 - the shared fixture
 
+pytestmark = pytest.mark.quick
+
 
 def test_email_carries_no_groups():
     assert EmailTransport().capabilities().groups is False

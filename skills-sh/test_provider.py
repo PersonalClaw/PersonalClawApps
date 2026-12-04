@@ -12,6 +12,10 @@ from pathlib import Path
 from personalclaw.sdk.skill import SkillsMarketplace
 from provider import SkillsShMarketplace, create_provider
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_is_a_skills_marketplace():
     """The provider implements the SDK SkillsMarketplace contract (search + fetch)."""

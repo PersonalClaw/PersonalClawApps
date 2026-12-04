@@ -47,6 +47,8 @@ from telegram_runtime.trigger_source import (
 )
 from telegram_runtime.transport import TelegramTransport
 
+pytestmark = pytest.mark.quick
+
 _MANIFEST = Path(__file__).resolve().parents[1] / "app.json"
 _TRIGGER_ID = "tg-app-trigger"
 

@@ -11,6 +11,8 @@ import pytest
 
 from discord_runtime.transport import DiscordTransport
 
+pytestmark = pytest.mark.quick
+
 REFUSAL = (
     "A Discord channel id is a long number, like 1234567890123456789. With Developer Mode on, "
     "right-click the channel and pick Copy Channel ID."

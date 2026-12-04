@@ -15,6 +15,10 @@ import importlib.metadata
 import re
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 
 #: What an app's text names as PersonalClaw's extras, with any extras list in the brackets.

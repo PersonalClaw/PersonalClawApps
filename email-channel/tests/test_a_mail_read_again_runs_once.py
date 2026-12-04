@@ -30,6 +30,8 @@ from email_runtime.settings import CRED_IMAP_PASS, reload_settings
 from email_runtime.transport import EmailTransport
 from _fakes import FakeImapServer, FakeSmtpServer, FakeState, build_message
 
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 AGENT = "agent@example.test"
 SAM = "sam@example.test"
@@ -97,6 +99,7 @@ def _mail(imap, *, uid=1, sender=SAM, body="Can you move my dentist to Friday?",
     imap.add(uid, build_message(from_addr=sender, to_addr=AGENT, plain=body, **kw))
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.asyncio
 async def test_a_mail_read_again_runs_one_turn(wired):
     transport, imap, _, turns = wired

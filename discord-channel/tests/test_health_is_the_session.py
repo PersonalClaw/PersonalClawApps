@@ -32,6 +32,8 @@ from discord_runtime.gateway import (
 )
 from discord_runtime.transport import DiscordTransport
 
+pytestmark = pytest.mark.quick
+
 TOKEN = "MTIz.saved-token.value"
 HELLO = {"op": OP_HELLO, "d": {"heartbeat_interval": 41250}}
 READY = {

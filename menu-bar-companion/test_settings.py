@@ -11,6 +11,10 @@ from menubar_companion import settings as settings_mod
 from menubar_companion.notify import Notifier
 from menubar_companion.settings import Settings, companion_home, settings_path
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def test_state_lives_under_the_env_home_and_nowhere_else(_isolate_companion_home):
     home = _isolate_companion_home

@@ -28,6 +28,8 @@ from personalclaw.llm.registry import get_default_registry
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root: apps_testkit
 from apps_testkit.model_wire import LISTED, RecordingModelServer  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

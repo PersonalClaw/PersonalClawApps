@@ -13,6 +13,8 @@ from personalclaw.sdk.net import EgressBlocked
 
 import provider as P
 
+pytestmark = pytest.mark.quick
+
 
 def _seed_pair(root: Path) -> None:
     """Write the ONNX pair a real download leaves behind under *root*, so presence
@@ -780,6 +782,7 @@ async def test_a_diarization_runs_the_ffmpeg_on_its_path_and_leaves_the_path_alo
     assert os.environ["PATH"] == before
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_long_diarization_leaves_the_gateway_answering(monkeypatch, tmp_path, fake_engine):
     """🔴 Red before: sherpa-onnx holds the interpreter lock for the whole of ``process()``, and

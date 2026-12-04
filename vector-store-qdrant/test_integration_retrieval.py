@@ -33,6 +33,8 @@ from personalclaw.knowledge.retrieval import HybridRetriever
 from personalclaw.knowledge.store import KnowledgeStore
 from personalclaw.vector_stores import registry as vs_registry
 
+pytestmark = pytest.mark.deep
+
 DIM = 8
 
 #: See `test_provider.py`'s note: `provider.py` imports `qdrant_client` lazily, so this file

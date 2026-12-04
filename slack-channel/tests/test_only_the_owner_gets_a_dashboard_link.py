@@ -20,6 +20,8 @@ import pytest
 
 from personalclaw.sdk.channel import NOT_THE_OWNER_SENTENCE, owner_id_credential
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0OWNER01"
 ALLOWED = "U0ALLOWED"
 

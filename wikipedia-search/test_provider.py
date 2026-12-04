@@ -20,6 +20,8 @@ from provider import (
     create_provider,
 )
 
+pytestmark = pytest.mark.quick
+
 
 class _FakeFetchResponse:
     def __init__(self, status: int, payload: dict[str, Any]) -> None:
@@ -92,7 +94,7 @@ async def test_search_normalizes_and_preserves_relevance_order(fake_fetch):
     assert fake_fetch.last["params"]["generator"] == "search"
     assert fake_fetch.last["params"]["gsrsearch"] == "hello"
     assert fake_fetch.last["params"]["gsrlimit"] == "5"
-    assert "en.wikipedia.org" in fake_fetch.last["url"]
+    assert urlparse(fake_fetch.last["url"]).hostname == "en.wikipedia.org"
     assert fake_fetch.last["policy"] is not None  # CONNECTOR policy passed
 
 
@@ -122,7 +124,7 @@ async def test_missing_query_block(fake_fetch):
 async def test_language_is_configurable(fake_fetch):
     fake_fetch.payload = {"query": {"pages": {}}}
     await create_provider({"lang": "de"}).search("q")
-    assert "de.wikipedia.org" in fake_fetch.last["url"]
+    assert urlparse(fake_fetch.last["url"]).hostname == "de.wikipedia.org"
 
 
 @pytest.mark.asyncio

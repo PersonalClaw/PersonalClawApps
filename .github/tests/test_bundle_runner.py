@@ -64,6 +64,8 @@ import yaml
 
 import planted_envs as planted
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 RUNNER = ROOT / "scripts" / "test_bundles.py"
 
@@ -270,6 +272,7 @@ def test_a_changed_dependency_list_yields_a_new_key(world):
 
 # -- building an environment ------------------------------------------------------------------
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_build_killed_part_way_is_discarded_and_rebuilt(world):
     root, index, core = world
     planted.bundle(root, "killed-app", deps=["dep-alpha>=1"])
@@ -321,6 +324,7 @@ def test_every_environment_s_own_folder_is_named_venv(world):
         assert Path(environment["python"]).parent.parent.name == ".venv", environment
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_the_runner_waits_for_the_environment_lock_before_it_builds(world):
     root, index, core = world
     planted.bundle(root, "locked-app", deps=["dep-alpha>=1"])
@@ -663,6 +667,7 @@ def _until(done, seconds: float = 60) -> bool:
     return done()
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_run_stopped_while_settling_shows_no_suspect_passed_and_names_the_bundle_alone(
         world, tmp_path):
     root, index, core = world
@@ -691,6 +696,7 @@ def test_a_run_stopped_while_settling_shows_no_suspect_passed_and_names_the_bund
     assert rows["installer-app"] != 0 and rows["innocent-app"] == 0, rows
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_build_names_the_bundles_waiting_on_it_before_it_starts(world, tmp_path):
     root, index, core = world
     planted.bundle(root, "alpha-app", deps=["dep-alpha>=1"])
@@ -745,6 +751,7 @@ def test_a_second_runner_in_the_same_checkout_refuses_and_names_the_first(world,
     assert _run(root, lock_dir, core, "holder-app").returncode == 0
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_the_checkout_stays_held_while_a_killed_runner_s_pytest_runs_on(world, tmp_path):
     root, index, core = world
     first, lock_dir, release = _holding_run(root, tmp_path, index, core, start_new_session=True)
@@ -866,6 +873,7 @@ def test_each_run_sweeps_what_no_run_can_use_and_keeps_what_one_holds(world):
     assert sorted(_results(root)["swept"]) == sorted([old.name, orphan.name])
 
 
+@pytest.mark.deep  # waits on the wall clock
 def test_a_bundle_is_named_when_it_starts(world, tmp_path):
     # Output is held until a bundle ends, so a hung one is the one that started and never printed.
     root, index, core = world

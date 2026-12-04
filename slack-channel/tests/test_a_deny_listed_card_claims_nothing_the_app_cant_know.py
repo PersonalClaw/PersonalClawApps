@@ -35,6 +35,8 @@ from personalclaw.context import ContextBuilder
 from personalclaw.hooks import live_hook_manager
 from personalclaw.llm.base import LLMEvent
 
+pytestmark = pytest.mark.quick
+
 CARD = f"Running: {DENIED}"
 
 

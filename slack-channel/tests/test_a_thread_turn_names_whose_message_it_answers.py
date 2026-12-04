@@ -27,6 +27,8 @@ from personalclaw.config.credentials import owner_id_credential
 from personalclaw.config.loader import CRED_OWNER_ID
 from personalclaw.llm.base import LLMEvent
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0MIRAOWNR"
 COLLEAGUE = "U0JONASCOL"
 CHANNEL = "C0EXAMPLE02"

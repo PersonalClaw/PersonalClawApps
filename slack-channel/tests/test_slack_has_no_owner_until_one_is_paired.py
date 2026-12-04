@@ -32,6 +32,8 @@ from slack_runtime.events import _route_message
 from slack_runtime.handler import _PendingApproval, _pending_approvals, handle_interaction
 from slack_runtime.settings import SlackSettings
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0NOORPAIRS"
 STRANGER = "U0DANFIRST"
 DM = "D0NOORDM"

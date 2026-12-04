@@ -27,6 +27,8 @@ import slack_runtime.runtime as runtime_mod
 import slack_runtime.settings as settings_mod
 from slack_runtime.settings import SlackSettings, reload_settings
 
+pytestmark = pytest.mark.quick
+
 _APP_DIR = Path(__file__).resolve().parents[1]
 _GONE = ("open_channels", "allowed_enterprise_ids")
 

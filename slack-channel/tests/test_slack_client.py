@@ -3,6 +3,8 @@
 import pytest
 from slack_helpers import MockSlackClient
 
+pytestmark = pytest.mark.quick
+
 
 class TestMockSlackClient:
     @pytest.mark.asyncio

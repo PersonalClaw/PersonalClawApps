@@ -52,6 +52,8 @@ from slack_runtime.runtime import SlackRuntime
 from slack_runtime.settings import CREDENTIAL_SETTING_KEYS, SlackSettings, load_tokens, reload_settings
 from slack_runtime.transport import SlackTransport
 
+pytestmark = pytest.mark.quick
+
 _APP_DIR = Path(__file__).resolve().parents[1]
 _SETTINGS_FIELDS = tuple(f.name for f in fields(SlackSettings))
 

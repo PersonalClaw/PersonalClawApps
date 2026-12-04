@@ -24,6 +24,8 @@ from discord_runtime.api import (
     HTTPDiscordAPI,
 )
 
+pytestmark = pytest.mark.quick
+
 
 def _ok(body=None, *, bucket="b1", remaining=4, reset_after=1.0, status=200):
     """A success response carrying Discord's rate-limit headers."""

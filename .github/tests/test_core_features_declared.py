@@ -89,6 +89,8 @@ if str(ROOT) not in sys.path:
 
 from apps_testkit import sdk_contract  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 BUNDLES = sorted(manifest.parent for manifest in ROOT.glob("*/app.json"))
 
 #: The apps whose prompts offer the brief's answers as this rail lands: a reader the scan stopped

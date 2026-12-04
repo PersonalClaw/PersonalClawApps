@@ -26,6 +26,8 @@ from provider import MAX_IMAGES, RapidOcrProvider, create_provider
 
 from personalclaw.sdk.ocr import OcrRejected, active_ocr
 
+pytestmark = pytest.mark.quick
+
 HERE = pathlib.Path(__file__).parent
 
 #: Rendered into the fixture image and then required back out of the OCR result. A single
@@ -135,6 +137,7 @@ def test_imports_core_only_via_sdk():
 # ── clause 3: deterministic ────────────────────────────────────────────────────────
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.asyncio
 async def test_same_image_twice_is_byte_identical(provider, image):
     """No sampling variance: two passes over the same bytes give the same text."""
@@ -145,6 +148,7 @@ async def test_same_image_twice_is_byte_identical(provider, image):
     assert provider.deterministic is True
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 @pytest.mark.asyncio
 async def test_page_order_and_blank_pages_are_preserved(provider, tmp_path):
     """``pages`` stays index-aligned with the input, so a blank page does not silently

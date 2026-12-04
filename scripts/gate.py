@@ -27,6 +27,10 @@ Parts:
   the part never judges an earlier run's results: run alone, or after a ``bundles`` part that
   wrote nothing, it fails and names the missing ``results.json``.
 
+``--tier quick|deep`` runs only the rails' and the bundles' tests of that tier (conftest.py's
+test tiers: every test is quick or deep); without it every test runs. The receipt records it.
+Under ``--tier quick`` the ``quality`` part judges a ``tested`` claim from the quick results.
+
 ``--verdict PART`` runs nothing: it reads ``receipt.json`` under ``--results`` and exits with the
 result recorded for that part (0 for pass, 1 otherwise), so a later CI step can show one part's
 verdict on a line of its own. A missing receipt, a receipt with no row for the part (the gate
@@ -54,6 +58,7 @@ checkout refuses, naming the run that holds them.
 
     python scripts/gate.py [static] [rails] [bundles] [quality] [--python PY] [--bundle NAME]...
                            [--jobs N] [--changed BASE] [--float] [--core SHA] [--results DIR]
+                           [--tier quick|deep]
     python scripts/gate.py --verdict PART [--core SHA] [--results DIR]
 """
 
@@ -201,6 +206,8 @@ def _runner_flags(args) -> list[str]:
         flags.append("--float")
     if args.core:
         flags += ["--core-commit", args.core]
+    if args.tier:
+        flags += ["--tier", args.tier]
     return flags
 
 
@@ -210,12 +217,14 @@ def _rails_workers(jobs: int | None) -> int:
 
 
 def _run_part(part: str, *, python: str, results: Path, bundles: list[str],
-              flags: list[str], keep: tuple[int, ...] = (), workers: int = 2) -> int:
+              flags: list[str], keep: tuple[int, ...] = (), workers: int = 2,
+              tier: str | None = None) -> int:
     if part == "static":
         argv = [python, ".github/scripts/run_checks.py", "--jobs", str(workers),
                 "--report", str(results / "static.json")]
     elif part == "rails":
-        argv = [python, "-m", "pytest", ".github/tests", "-n", str(workers), "-q"]
+        argv = [python, "-m", "pytest", ".github/tests", "-n", str(workers), "-q",
+                *(["--tier", tier] if tier else [])]
     elif part == "quality":
         ran = results / "bundles" / "results.json"
         if not ran.is_file():
@@ -234,7 +243,9 @@ def _run_part(part: str, *, python: str, results: Path, bundles: list[str],
     try:
         # *keep*: the results folder's lock, so a part outlives a killed gate still holding it.
         env = {**os.environ, **({"GATE_RESULTS_LOCK_FD": str(keep[0])} if keep else {})}
-        return subprocess.run(argv, cwd=ROOT, check=False, pass_fds=keep, env=env).returncode
+        rc = subprocess.run(argv, cwd=ROOT, check=False, pass_fds=keep, env=env).returncode
+        # A deep run of the rails with no deep rail collects nothing (pytest's 5): a pass.
+        return 0 if part == "rails" and tier == "deep" and rc == 5 else rc
     except OSError as exc:
         print(f"gate: could not start the {part} part: {exc}", file=sys.stderr)
         return 127
@@ -292,6 +303,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="refuse to run unless the installed core was built from this commit")
     parser.add_argument("--results", type=Path, default=DEFAULT_RESULTS,
                         help="where the receipt and results go (default: .local/scratch/gate)")
+    parser.add_argument("--tier", choices=("quick", "deep"),
+                        help="the rails and bundles run only their quick or deep tests "
+                             "(conftest.py's tiers; every test without it)")
     parser.add_argument("--verdict", metavar="PART", choices=PARTS,
                         help="run nothing; exit with PART's result in the receipt under --results")
     args = parser.parse_args(argv)
@@ -349,6 +363,7 @@ def main(argv: list[str] | None = None) -> int:
         "toolchain": _toolchain(probe),
         "ci": _ci(),
         "selection": _selection(args.bundle, args.changed) if "bundles" in parts else None,
+        "tier": args.tier or "every test",
         "parts": [],
     }
     for stale in ("static.json", "bundles", "receipt.json"):
@@ -363,7 +378,8 @@ def main(argv: list[str] | None = None) -> int:
     for part in parts:
         started = time.monotonic()
         rc = _run_part(part, python=args.python, results=results, bundles=args.bundle,
-                       flags=_runner_flags(args), keep=(held.fileno(),), workers=workers)
+                       flags=_runner_flags(args), keep=(held.fileno(),), workers=workers,
+                       tier=args.tier)
         row = {
             "part": part,
             "result": "pass" if rc == 0 else "FAIL",

@@ -35,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root
 import provider as prov  # app-local (loaded from the app dir)  # noqa: E402
 from apps_testkit.egress import HOST, owner_egress  # noqa: E402
 
+pytestmark = pytest.mark.quick
+
 TEXT = "a heron waits by the lake"
 
 #: The embedding models ``ListFoundationModels`` answers with, as ``(id, name, maker, reads,
@@ -363,6 +365,7 @@ def _adapter() -> prov.BedrockEmbeddingProvider:
 # ── every model offered embeds ──────────────────────────────────────────────────────────────
 
 
+@pytest.mark.deep  # took 1 s or more on CI
 def test_every_embedding_model_offered_embeds(bedrock):
     """🔴 Red before: Titan Embeddings G1 - Text, Titan Multimodal Embeddings G1 and Nova were
     sent Titan V2's body and refused; Embed English and Multilingual were read as Embed v4."""

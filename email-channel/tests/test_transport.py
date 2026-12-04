@@ -30,6 +30,8 @@ from email_runtime.settings import CRED_IMAP_PASS, reload_settings
 from email_runtime.transport import EmailTransport, create_provider
 from _fakes import FakeImapServer, FakeSmtpServer, FakeState, build_message
 
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 
 

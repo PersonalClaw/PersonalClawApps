@@ -23,6 +23,8 @@ from test_slack_handler import FakeSessionManager
 import slack_runtime.handler as H
 from personalclaw.llm.base import LLMEvent
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U_OWNER"
 DM = "D_OWNER"
 EXPIRED_LINE = "Nobody answered in time, so it did not run"

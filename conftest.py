@@ -90,6 +90,7 @@ _NOWHERE = "https://example.invalid/state.git"
 
 
 def pytest_configure(config):
+    _register_tiers(config)
     base = Path(tempfile.mkdtemp(prefix="pclaw-apps-tests-"))
     _base.append(base)
     _patch.setenv("PERSONALCLAW_HOME", str(base / "collect"))
@@ -197,3 +198,62 @@ def pytest_unconfigure(config):
     _patch.undo()
     while _base:
         shutil.rmtree(_base.pop(), ignore_errors=True)
+
+
+# ── Test tiers ──────────────────────────────────────────────────────────────────────────
+#
+# Every test is quick or deep: `pytestmark = pytest.mark.quick` (or `deep`) for its module, and a
+# test of its own may say the other (`@pytest.mark.deep`); the closest one wins. There is no
+# default: collection stops on a test that says neither, or both at one level, so no test drops
+# out of every run. `--tier quick|deep` keeps that tier's tests (scripts/gate.py and
+# scripts/test_bundles.py pass it); `-m` would not do, since a deep test in a quick module carries
+# both marks.
+TIERS = ("quick", "deep")
+
+
+def _register_tiers(config):
+    """Registers the two tier marks wherever this file loads (a child pytest that takes it as a
+    plugin from a folder with no pytest.ini included), so a planted test's mark is no warning."""
+    for name, why in (
+        ("quick", "hermetic and fast; runs on every change, locally and in CI"),
+        ("deep", "slow, live or timing; runs once before a change is done, and at a release"),
+    ):
+        config.addinivalue_line("markers", f"{name}: {why}")
+
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--tier",
+        choices=TIERS,
+        default=None,
+        help="run only the quick or only the deep tests (every test says one of the two)",
+    )
+
+
+def tier_of(item) -> str | None:
+    """The tier *item* says: its own mark, else its class's, else its module's."""
+    for node in reversed(item.listchain()):
+        said = {mark.name for mark in getattr(node, "own_markers", []) if mark.name in TIERS}
+        if len(said) > 1:
+            raise pytest.UsageError(f"{item.nodeid}: says both quick and deep at one level")
+        if said:
+            return said.pop()
+    return None
+
+
+def pytest_collection_modifyitems(config, items):
+    unmarked = [item.nodeid for item in items if tier_of(item) is None]
+    if unmarked:
+        listed = "\n  ".join(unmarked[:20])
+        raise pytest.UsageError(
+            f"{len(unmarked)} tests say no tier (pytest.mark.quick or pytest.mark.deep):"
+            f"\n  {listed}"
+        )
+    wanted = config.getoption("--tier")
+    if wanted is None:
+        return
+    keep = [item for item in items if tier_of(item) == wanted]
+    drop = [item for item in items if tier_of(item) != wanted]
+    if drop:
+        config.hook.pytest_deselected(items=drop)
+        items[:] = keep

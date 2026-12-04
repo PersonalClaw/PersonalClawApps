@@ -14,6 +14,8 @@ from slack_helpers import MockSlackClient
 
 from personalclaw.sdk import channel as sdk_channel
 
+pytestmark = pytest.mark.quick
+
 
 def test_the_handler_titles_threads_with_cores_parser():
     import slack_runtime.handler as h

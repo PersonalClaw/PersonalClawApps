@@ -27,6 +27,8 @@ import slack_runtime.handler as H
 from personalclaw.llm.base import LLMEvent
 from slack_runtime.delivery import SlackDelivery
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U_OWNER"
 
 
@@ -211,6 +213,7 @@ async def test_core_s_prompt_offers_no_trust_it_cannot_give():
     asked.wait.cancel()
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_the_wait_keeps_no_timer_of_its_own():
     """Core's window can be a week; a prompt that gave up on a timer of its own said the approval

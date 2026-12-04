@@ -26,6 +26,8 @@ from personalclaw.dashboard.handlers.apps import register_app_routes
 from personalclaw.providers.settings import ProviderSettings
 from slack_runtime.allowlist import persist_allowed_user
 
+pytestmark = pytest.mark.quick
+
 _APP = "slack-channel"
 _BUNDLE = Path(__file__).resolve().parents[1]
 _CONFIG = f"/api/apps/{_APP}/config"

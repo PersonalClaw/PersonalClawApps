@@ -33,6 +33,8 @@ import slack_runtime.handler as H
 from personalclaw.history import ConversationLog
 from personalclaw.own_words import her_turns
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0OWNER"
 DM = "D0OWNER"
 THREAD = "1700000400.000100"

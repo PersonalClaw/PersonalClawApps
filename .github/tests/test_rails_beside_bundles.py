@@ -31,6 +31,8 @@ import yaml
 
 import planted_envs as planted
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 CI = ROOT / ".github" / "workflows" / "ci.yml"
 

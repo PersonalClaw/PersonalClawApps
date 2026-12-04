@@ -15,6 +15,8 @@ from personalclaw.search_providers import use_cases as uc
 from personalclaw.search_providers.base import SearchCapabilities, SearchHit, SearchProvider, SearchResult
 from provider import WebToolProvider
 
+pytestmark = pytest.mark.quick
+
 
 class _Fake(SearchProvider):
     def __init__(self, name="fake"):

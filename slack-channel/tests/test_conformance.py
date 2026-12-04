@@ -38,6 +38,8 @@ from personalclaw.sdk.channel import ChannelContractError, assert_channel_contra
 from slack_runtime.delivery import SlackDelivery
 from slack_runtime.transport import SlackTransport
 
+pytestmark = pytest.mark.quick
+
 #: Slack's inbound is Socket-Mode, connected inside ``start_inbound`` (the one hook the
 #: gateway calls at boot); the message router lives in ``slack_runtime.handler`` rather
 #: than on the transport, so ``start_inbound`` IS this transport's inbound proof.

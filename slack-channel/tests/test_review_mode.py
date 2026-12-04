@@ -31,6 +31,8 @@ from slack_runtime.interactions import (
     _parse_draft_key,
 )
 
+pytestmark = pytest.mark.quick
+
 
 class TestReviewDraftBlocks:
     def test_basic_structure(self) -> None:

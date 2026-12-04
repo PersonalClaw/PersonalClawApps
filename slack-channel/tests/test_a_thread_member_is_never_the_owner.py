@@ -27,6 +27,8 @@ from personalclaw.config.loader import CRED_OWNER_ID
 from personalclaw.history import ConversationLog, consolidation_line
 from personalclaw.own_words import her_turns, own_words
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U0RINOWNER"
 COLLEAGUE = "U0OLACOLL"
 STRANGER = "U0DANSTRNG"

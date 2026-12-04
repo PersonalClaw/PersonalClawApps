@@ -13,6 +13,10 @@ import json
 
 from provider import DirNotificationProvider, create_provider
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 def _note(addressee: str, title: str = "Run finished", ts: str = "20260921T101500") -> dict:
     return {

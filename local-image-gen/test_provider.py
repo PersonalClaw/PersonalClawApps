@@ -44,6 +44,8 @@ from provider import (
 )
 from personalclaw.sdk.image import ImageGenError, ImageGenProvider
 
+pytestmark = pytest.mark.quick
+
 _APP_DIR = Path(__file__).resolve().parent
 _MANIFEST = json.loads((_APP_DIR / "app.json").read_text(encoding="utf-8"))
 

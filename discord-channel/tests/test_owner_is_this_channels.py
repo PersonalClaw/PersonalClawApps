@@ -30,6 +30,8 @@ import discord_runtime.transport as transport_mod
 from discord_runtime.settings import CRED_DISCORD_BOT_TOKEN
 from discord_runtime.transport import create_provider
 
+pytestmark = pytest.mark.quick
+
 _APP = "discord-channel"
 #: Discord's own owner key, by the name core files this channel's delivery under and
 #: reads its owner by.

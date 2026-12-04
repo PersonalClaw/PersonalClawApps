@@ -14,6 +14,8 @@ import provider
 
 from personalclaw.sdk.tool import ToolProvider
 
+pytestmark = pytest.mark.quick
+
 
 def test_exposes_factory():
     assert callable(provider.create_openai_tool_provider)

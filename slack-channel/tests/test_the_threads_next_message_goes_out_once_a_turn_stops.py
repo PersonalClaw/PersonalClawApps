@@ -43,6 +43,8 @@ from personalclaw.acp.types import (
 )
 from personalclaw.llm.acp_session_provider import AcpSessionProvider
 
+pytestmark = pytest.mark.quick
+
 OWNER = "U_OWNER"
 DM = "D_OWNER"
 #: The thread: the ts of its first message, which the next message replies under.

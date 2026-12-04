@@ -33,6 +33,8 @@ from discord_runtime.writes import (
 
 from test_delivery import FakeAPI
 
+pytestmark = pytest.mark.quick
+
 _MSG = OutboundMessage(channel_id="500", text="ping")
 
 

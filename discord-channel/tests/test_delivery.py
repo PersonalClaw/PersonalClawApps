@@ -31,6 +31,8 @@ from discord_runtime.delivery import (
     split_message,
 )
 
+pytestmark = pytest.mark.quick
+
 
 class FakeAPI(DiscordAPI):
     def __init__(self, *, fail: set[str] | None = None):

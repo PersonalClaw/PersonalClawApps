@@ -25,6 +25,8 @@ from email_runtime.settings import CRED_IMAP_PASS, reload_settings
 from email_runtime.transport import EmailTransport
 from _fakes import FakeImapServer, FakeSmtpServer, FakeState
 
+pytestmark = pytest.mark.quick
+
 _APP = "email-channel"
 NOOR = "noor@example.test"
 
@@ -94,6 +96,7 @@ async def _start(transport, imap) -> None:
     await asyncio.sleep(0.05)  # the cycle's result lands back on the loop
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("kind", "sentence"), REFUSALS)
 async def test_a_failing_imap_poll_reads_not_receiving(channel, monkeypatch, kind, sentence):
@@ -114,6 +117,7 @@ async def test_a_failing_imap_poll_reads_not_receiving(channel, monkeypatch, kin
     assert probe["ok"] is False and "Inbound NOT RECEIVING" in probe["detail"]
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_it_reads_ready_again_once_a_poll_reads_the_folder(channel):
     transport, imap, _ = channel
@@ -140,6 +144,7 @@ async def test_a_receiver_that_does_not_run_is_not_ready(channel, monkeypatch):
     assert probe["ok"] is False and "but Inbound NOT STARTED" in probe["detail"]
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_failed_send_reads_not_sending_until_one_goes_out(channel):
     transport, imap, smtp = channel

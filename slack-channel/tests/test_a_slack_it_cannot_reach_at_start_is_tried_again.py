@@ -33,6 +33,8 @@ import slack_runtime.handler as H
 import slack_runtime.interactions as interactions_mod
 import slack_runtime.transport as transport_mod
 
+pytestmark = pytest.mark.quick
+
 BOT = f"fake-bot-token-{secrets.token_hex(8)}"
 APP_TOKEN = f"fake-app-token-{secrets.token_hex(8)}"
 TEAM = {"ok": True, "team": "Example", "team_id": "T0EXAMPLE"}
@@ -228,6 +230,7 @@ async def test_a_slack_not_reachable_at_start_is_tried_again_until_inbound_runs(
         await transport.stop_inbound()
 
 
+@pytest.mark.deep  # retries and timing, not a security invariant
 @pytest.mark.asyncio
 async def test_a_refused_token_turns_inbound_off_names_the_token_and_is_not_retried(slack):
     auth_test = _AuthTest(_slack_says("invalid_auth"))
@@ -262,6 +265,7 @@ async def test_a_socket_that_cannot_connect_at_start_is_tried_again(slack):
         await transport.stop_inbound()
 
 
+@pytest.mark.deep  # retries and timing, not a security invariant
 @pytest.mark.asyncio
 async def test_an_app_token_slack_refuses_is_not_retried(slack):
     sockets = _Sockets("invalid_auth")
@@ -278,6 +282,7 @@ async def test_an_app_token_slack_refuses_is_not_retried(slack):
         await transport.stop_inbound()
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_stopping_the_channel_stops_the_retries(slack):
     auth_test = _AuthTest(_no_answer())

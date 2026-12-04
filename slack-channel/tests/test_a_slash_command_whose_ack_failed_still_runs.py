@@ -22,6 +22,8 @@ from slack_sdk.socket_mode.request import SocketModeRequest
 import slack_runtime.events as events_mod
 from slack_runtime.enterprise import VALIDATED, WorkspaceCheck
 
+pytestmark = pytest.mark.quick
+
 
 class _Socket:
     """``SocketModeClient`` stand-in: holds the listener the real wiring attaches, no network."""

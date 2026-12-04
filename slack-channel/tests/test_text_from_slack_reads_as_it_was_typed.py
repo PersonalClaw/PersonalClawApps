@@ -19,6 +19,8 @@ from slack_runtime.client import RealSlackClient
 from slack_runtime.format import slack_text
 from slack_runtime.inbox_source import SlackInboxSource
 
+pytestmark = pytest.mark.quick
+
 #: What a sender typed, and how Slack sends it.
 TYPED = "Is 3 < 5 && 5 > 2? Ask R&D"
 SENT = "Is 3 &lt; 5 &amp;&amp; 5 &gt; 2? Ask R&amp;D"

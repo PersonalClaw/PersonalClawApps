@@ -27,6 +27,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.quick
+
 ROOT = Path(__file__).resolve().parents[2]
 _FILES = {
     app: ROOT / app / "tests" / "test_setup_secrets_uninstall.py"

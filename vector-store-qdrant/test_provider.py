@@ -36,6 +36,8 @@ from provider import (
 
 from personalclaw.sdk.vector_store import VectorHit, VectorRecord, VectorStoreProvider
 
+pytestmark = pytest.mark.quick
+
 DIM = 8
 
 #: `provider.py` imports `qdrant_client` lazily, inside each method, so this file COLLECTS

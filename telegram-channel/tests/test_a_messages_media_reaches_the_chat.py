@@ -21,6 +21,8 @@ from telegram_runtime.api import API_BASE, HTTPTelegramAPI, TelegramAPI, Telegra
 from telegram_runtime.settings import PROVIDER
 from telegram_runtime.transport import TelegramTransport
 
+pytestmark = pytest.mark.quick
+
 APPROVED = "42"
 STRANGER = "77"
 
@@ -320,6 +322,7 @@ async def _trickle():
         yield b"x"
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_download_that_trickles_stops_at_its_deadline(downloads, monkeypatch):
     """🔴 Red before: the read timeout bounds a stall, not a trickle, and the channel reads its
@@ -351,6 +354,7 @@ async def test_a_messages_downloads_share_one_deadline(monkeypatch):
     assert msg.text.endswith("[video, past the 0.3 s one message's files may take]")
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_stalled_getfile_stops_at_the_messages_deadline(downloads):
     """🔴 Red before: getFile ran outside the deadline, so a stalled answer ran to its own read
@@ -368,6 +372,7 @@ async def test_a_stalled_getfile_stops_at_the_messages_deadline(downloads):
     assert raised.value.__cause__ is None and raised.value.__context__ is None
 
 
+@pytest.mark.deep  # waits on the wall clock
 @pytest.mark.asyncio
 async def test_a_transcription_that_never_ends_stops_at_the_messages_deadline(monkeypatch):
     """🔴 Red before: a voice note's transcription ran outside the deadline, holding the poll

@@ -5,6 +5,8 @@ from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 import pytest
 from slack_helpers import linked_chat, set_owner
 
+pytestmark = pytest.mark.quick
+
 
 def _make_slack():
     """Create a fully async-mocked Slack client."""

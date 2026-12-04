@@ -13,6 +13,8 @@ import pytest
 from personalclaw.action_providers.base import ActionContext
 from provider import WebhookActionProvider
 
+pytestmark = pytest.mark.quick
+
 
 def _run(coro):
     return asyncio.run(coro)

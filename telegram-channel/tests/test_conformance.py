@@ -26,6 +26,8 @@ from telegram_runtime.transport import TelegramTransport
 
 from test_delivery import FakeAPI
 
+pytestmark = pytest.mark.quick
+
 OWNER = "42"
 
 

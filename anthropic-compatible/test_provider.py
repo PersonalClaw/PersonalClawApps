@@ -34,6 +34,8 @@ import provider as prov  # app-local; registers type + catalog on import
 from personalclaw.llm.registry import ProviderEntry, get_default_registry
 from personalclaw.llm.capabilities import Capability
 
+pytestmark = pytest.mark.quick
+
 
 def test_registers_anthropic_compatible_type():
     reg = get_default_registry()

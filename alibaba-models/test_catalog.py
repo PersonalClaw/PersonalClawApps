@@ -13,6 +13,10 @@ import json
 
 import provider as prov  # app-local; registers on import
 
+import pytest
+
+pytestmark = pytest.mark.quick
+
 
 class _Answer:
     def __init__(self, payload):

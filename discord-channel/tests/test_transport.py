@@ -20,6 +20,8 @@ import pytest
 from personalclaw.sdk.channel import CapturedSession, allow_sender, track
 from discord_runtime.transport import DiscordTransport, create_provider
 
+pytestmark = pytest.mark.quick
+
 
 class FakeDelivery:
     def __init__(self):
